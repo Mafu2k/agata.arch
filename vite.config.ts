@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 
 export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/portfolio-v1.0.0.1/' : '/',
+  base: command === 'build' ? '/atelier-lorem/' : '/',
   plugins: [react()],
   resolve: {
     alias: {
