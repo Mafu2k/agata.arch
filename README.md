@@ -5,7 +5,7 @@ między podstronami, dlatego wszystkie treści to lorem ipsum. Jest strona głó
 lista realizacji, kontakt i 404, do tego własny kursor, „magnetyczne” przyciski, płynny scroll
 i animowane wejścia tekstu.
 
-Podgląd: https://mafu2k.github.io/portfolio-v1.0.0.1/
+Podgląd: https://mafu2k.github.io/atelier-lorem/
 
 ## Technologie
 
