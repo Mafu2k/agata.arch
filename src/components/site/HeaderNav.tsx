@@ -29,7 +29,7 @@ export function HeaderNav({ locale }: { locale: Locale }) {
           <li key={href}>
             <Link
               href={href}
-              transitionTypes={['cut']}
+              transitionTypes={['door']}
               aria-current={pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'true' : undefined}
             >
               {label}

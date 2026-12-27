@@ -14,9 +14,9 @@ export function Contact({ site, locale }: { site: Site; locale: Locale }) {
 
   return (
     <footer className={styles.contact}>
-      <h2 className={styles.heading}>{t.contact}</h2>
+      <h2>{t.contact}</h2>
       {site.email && (
-        <a className={styles.email} href={`mailto:${site.email}`}>
+        <a className={styles.email} href={`mailto:${site.email}`} style={{ '--characters': site.email.length } as React.CSSProperties}>
           {site.email}
         </a>
       )}

@@ -31,6 +31,7 @@
 
 .tile[data-drawing] {
   background: var(--papier);
+  padding: clamp(1rem, 4vw, 4rem);
 }
 
 .lightbox {
@@ -40,17 +41,13 @@
   max-height: none;
   border: 0;
   padding: 0;
-  background: var(--tusz);
-  color: var(--papier);
+  background: var(--noc);
+  color: var(--len);
 }
 
 .lightbox[open] {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-}
-
-.lightbox :focus-visible {
-  outline-color: var(--papier);
 }
 
 .lightbox img {

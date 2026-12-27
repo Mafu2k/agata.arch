@@ -1,36 +1,23 @@
-import Image from 'next/image';
 import { ViewTransition } from 'react';
 import type { Project } from '@/lib/content/schema';
 import { coverOf } from '@/lib/content/project';
 import { pick, type Locale } from '@/lib/i18n';
+import { CoverImage } from './CoverImage';
 
 type CoverProps = {
   project: Project;
   locale: Locale;
-  sizes: string;
+  sizes?: string;
+  full?: boolean;
   priority?: boolean;
   className?: string;
-  decorative?: boolean;
   morph?: boolean;
 };
 
-export function Cover({ project, locale, sizes, priority, className, decorative, morph }: CoverProps) {
+export function Cover({ project, locale, morph, ...rest }: CoverProps) {
   const cover = coverOf(project);
   if (!cover) return null;
-  const image = (
-    <Image
-      className={className}
-      src={cover.src}
-      width={cover.width}
-      height={cover.height}
-      alt={decorative ? '' : pick(cover.alt, locale) || pick(project.title, locale)}
-      sizes={sizes}
-      quality={88}
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'low'}
-      style={{ backgroundColor: cover.color }}
-    />
-  );
+  const image = <CoverImage image={cover} alt={pick(cover.alt, locale) || pick(project.title, locale)} {...rest} />;
   if (!morph) return image;
   return (
     <ViewTransition

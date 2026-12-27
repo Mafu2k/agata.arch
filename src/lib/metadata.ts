@@ -1,5 +1,6 @@
 import 'server-only';
 import type { Metadata } from 'next';
+import { hasOwnBio } from './content/bio';
 import { colorOf, isSample } from './content/project';
 import { getPublicContent, getPublicProject } from './content/read';
 import type { Project, Site } from './content/schema';
@@ -72,11 +73,15 @@ export async function pageMetadata(locale: Locale, page: keyof (typeof routes)['
   if (page === 'projects') {
     const names = projects.map((project) => pick(project.title, locale)).join(', ');
     const description = shorten(names ? `${t.projects}: ${names}` : lead);
-    return describe(site, locale, { title: t.projects, sharedTitle: `${t.projects}, ${site.name}`, description, paths, cover });
+    return describe(site, locale, { title: t.projectsTitle, sharedTitle: `${t.projectsTitle}, ${site.name}`, description, paths, cover });
   }
   if (page === 'about') {
     const description = shorten(pick(site.bio, locale) || lead);
-    return describe(site, locale, { title: t.about, sharedTitle: homeTitle(site, locale), description, paths, cover });
+    const title = [t.about, pick(site.role, locale), site.city].filter(Boolean).join(', ');
+    return {
+      ...describe(site, locale, { title, sharedTitle: homeTitle(site, locale), description, paths, cover }),
+      ...(!hasOwnBio(site) && { robots: { index: false, follow: true } }),
+    };
   }
   const title = homeTitle(site, locale);
   return describe(site, locale, { title: { absolute: title }, sharedTitle: title, description: shorten(lead), paths, cover });

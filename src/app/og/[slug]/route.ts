@@ -9,7 +9,6 @@ export const dynamic = 'force-static';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const GROUND = 96;
 
 export async function generateStaticParams() {
   const { projects } = await getPublicContent();
@@ -33,10 +32,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 
   const background = colorOf(found.project);
   const view = await load(cover.src)
-    .then((data) => sharp(data).resize(WIDTH, HEIGHT - GROUND, { fit: 'cover' }).toBuffer())
+    .then((data) => sharp(data).resize(WIDTH, HEIGHT, { fit: 'cover' }).toBuffer())
     .catch(() => null);
   const image = await sharp({ create: { width: WIDTH, height: HEIGHT, channels: 3, background } })
-    .composite(view ? [{ input: view, gravity: 'north' }] : [])
+    .composite(view ? [{ input: view }] : [])
     .jpeg({ quality: 84, mozjpeg: true })
     .toBuffer();
   return new Response(new Uint8Array(image), { headers: { 'Content-Type': 'image/jpeg' } });

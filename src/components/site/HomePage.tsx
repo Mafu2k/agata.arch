@@ -1,69 +1,35 @@
-import Link from 'next/link';
+import { sceneOf } from '@/components/walk/scenes';
+import { Walk } from '@/components/walk/Walk';
 import { getPublicContent } from '@/lib/content/read';
-import { colorOf } from '@/lib/content/project';
-import { dictionary, kinds, pick, projectPath, routes, type Locale } from '@/lib/i18n';
+import { dictionary, pick, typeset, type Locale } from '@/lib/i18n';
 import { siteUrl } from '@/lib/site-url';
 import { siteData } from '@/lib/structured-data';
 import { Contact } from './Contact';
-import { CutStack } from './CutStack';
 import { JsonLd } from './JsonLd';
-import { PageCut } from './PageCut';
-import { ProjectSheet } from './ProjectSheet';
-import styles from './HomePage.module.css';
+import { PageFrame } from './PageFrame';
+import styles from './Page.module.css';
+
+const MAX_SCENES = 8;
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const { site, projects } = await getPublicContent();
   const t = dictionary[locale];
   const chosen = projects.filter((project) => project.featured);
-  const featured = (chosen.length ? chosen : projects).slice(0, 8);
+  const featured = (chosen.length ? chosen : projects).slice(0, MAX_SCENES);
+  const intro = { headline: typeset(pick(site.headline, locale) || site.name), lead: typeset(pick(site.lead, locale)), enter: t.enter };
 
   return (
-    <PageCut>
+    <PageFrame>
       <JsonLd data={siteData(site, locale, siteUrl())} />
-      <h1 className="visually-hidden">
-        {site.name}, {pick(site.role, locale)}
-      </h1>
-
-      {featured.length > 0 && (
-        <CutStack
-          cutLabel={t.cutTo}
-          layers={featured.map((project, index) => ({
-            id: project.id,
-            color: colorOf(project),
-            label: pick(project.title, locale),
-            content: <ProjectSheet project={project} locale={locale} heading="h2" priority={index === 0} linked />,
-          }))}
-        />
-      )}
-
-      <section className={styles.intro}>
-        <p className={styles.lead}>{pick(site.lead, locale)}</p>
-      </section>
-
-      {projects.length ? (
-        <section className={styles.index}>
-          <h2 className={styles.heading}>{t.allProjects}</h2>
-          <ul>
-            {projects.map((project) => (
-              <li key={project.id} style={{ '--poche': colorOf(project) } as React.CSSProperties}>
-                <Link className={styles.row} href={projectPath(locale, project.slug)} transitionTypes={['cut']}>
-                  <span className={styles.title}>{pick(project.title, locale)}</span>
-                  <span className={styles.kind}>{kinds[project.kind][locale]}</span>
-                  <span className={styles.place}>{project.place}</span>
-                  <span>{project.year}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link className={styles.catalogue} href={routes[locale].projects} transitionTypes={['cut']}>
-            {locale === 'pl' ? 'Otwórz katalog ze zdjęciami' : 'Open the picture catalogue'}
-          </Link>
-        </section>
+      {featured.length ? (
+        <Walk scenes={featured.map((project) => sceneOf(project, locale, t.seeProject))} intro={intro} />
       ) : (
-        <p className={styles.empty}>{t.empty}</p>
+        <div className={styles.head}>
+          <h1>{intro.headline}</h1>
+          <p>{t.empty}</p>
+        </div>
       )}
-
       <Contact site={site} locale={locale} />
-    </PageCut>
+    </PageFrame>
   );
 }

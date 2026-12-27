@@ -1,20 +1,27 @@
 :root {
-  --karton: #d2d5d2;
-  --kalka: #e4e7e4;
-  --papier: #fbfcfb;
-  --tusz: #1c2224;
-  --grafit: #4a5255;
-  --linia: #a3aaa7;
-  --poche: #3d4749;
+  --noc: #0c0d0c;
+  --len: #f6f2ea;
+  --piasek: #b9b2a5;
+  --lampa: #ffc97a;
+  --tusz: #1b1c19;
+  --papier: #ffffff;
+  --kalka: #edebe6;
+  --grafit: #55564f;
+  --linia: #b7b4ab;
+  --poche: var(--noc);
+  --shade:
+    linear-gradient(rgb(8 9 8 / 0.62), rgb(8 9 8 / 0) 22%),
+    linear-gradient(rgb(8 9 8 / 0) 34%, rgb(8 9 8 / 0.42) 58%, rgb(8 9 8 / 0.72) 80%, rgb(8 9 8 / 0.84));
 
-  --header: 3.75rem;
-  --margin: clamp(1rem, 2.4vw, 2.5rem);
+  --header: 4rem;
+  --margin: clamp(1.1rem, 3vw, 2.75rem);
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
   --cut: cubic-bezier(0.7, 0, 0.18, 1);
 
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
-  --step-2: clamp(1.75rem, 1.3rem + 2vw, 3.25rem);
-  --step-3: clamp(2.75rem, 1.4rem + 6vw, 7.5rem);
+  --step-1: clamp(1.1875rem, 1.08rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.2rem + 1.3vw, 2.375rem);
+  --step-4: clamp(2.75rem, 1.5rem + 5.2vw, 6rem);
 }
 
 *,
@@ -25,11 +32,20 @@
 }
 
 html {
-  background: var(--karton);
+  background: var(--papier);
   color: var(--tusz);
+  accent-color: var(--tusz);
+  caret-color: currentcolor;
+  scrollbar-color: var(--grafit) var(--kalka);
   font-family: var(--font-text), system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header) + 1rem);
+}
+
+html[data-theme='noc'] {
+  background: var(--noc);
+  color: var(--len);
+  scrollbar-color: var(--grafit) var(--noc);
 }
 
 body {
@@ -83,13 +99,14 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--tusz);
+  outline: 3px solid var(--lampa);
+  box-shadow: 0 0 0 6px var(--noc);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--tusz);
-  color: var(--papier);
+  background: var(--lampa);
+  color: var(--noc);
 }
 
 .visually-hidden {
@@ -146,32 +163,41 @@ h3 {
   overflow: clip;
 }
 
-::view-transition-group(.scale),
-::view-transition-group(.caption) {
+::view-transition-group(.scale) {
   animation-duration: 550ms;
   animation-timing-function: var(--cut);
 }
 
-::view-transition-old(.caption) {
-  display: none;
+::view-transition-old(.page-door) {
+  animation: 900ms var(--cut) both page-dim;
 }
 
-::view-transition-new(.caption) {
-  animation: none;
-  width: auto;
-  height: auto;
+::view-transition-new(.page-door) {
+  animation: 900ms var(--cut) both page-door;
 }
 
-::view-transition-old(.page-cut) {
-  animation: 750ms var(--cut) both page-hold;
+::view-transition-old(.page-fade) {
+  animation: 450ms linear both page-hold;
 }
 
-::view-transition-new(.page-cut) {
-  animation: 750ms var(--cut) both page-cut;
+::view-transition-new(.page-fade) {
+  animation: 450ms ease both page-fade;
 }
 
-::view-transition-image-pair(.page-cut) {
-  filter: drop-shadow(-1vw 0 0 var(--tusz)) drop-shadow(-2vw 0 0 var(--tusz)) drop-shadow(-4vw 0 0 var(--tusz));
+@keyframes page-dim {
+  to {
+    opacity: 1;
+    filter: brightness(0.35);
+  }
+}
+
+@keyframes page-door {
+  from {
+    clip-path: inset(34svh 46vw calc(100% - 66svh) 46vw);
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - 100svh) 0);
+  }
 }
 
 @keyframes page-hold {
@@ -180,12 +206,9 @@ h3 {
   }
 }
 
-@keyframes page-cut {
+@keyframes page-fade {
   from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
   }
 }
 

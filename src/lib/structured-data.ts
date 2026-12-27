@@ -1,4 +1,4 @@
-import { coverOf } from './content/project';
+import { coverOf, isSample } from './content/project';
 import type { Project, ProjectImage, Site } from './content/schema';
 import { dictionary, kinds, pick, projectPath, routes, type Locale } from './i18n';
 
@@ -13,15 +13,15 @@ const graph = (...nodes: Node[]) => ({ '@context': 'https://schema.org', '@graph
 
 const personId = (base: URL) => new URL('/#autorka', base).href;
 
-function imageNode(image: ProjectImage, title: string, site: Site, locale: Locale, base: URL): Node {
+function imageNode(image: ProjectImage, title: string, author: Site | null, locale: Locale, base: URL): Node {
   return withoutEmpty({
     '@type': 'ImageObject',
     contentUrl: new URL(image.src, base).href,
     width: image.width,
     height: image.height,
     caption: pick(image.alt, locale) || title,
-    creditText: site.name,
-    creator: { '@id': personId(base) },
+    creditText: author?.name,
+    creator: author && { '@id': personId(base) },
   });
 }
 
@@ -54,6 +54,7 @@ export function siteData(site: Site, locale: Locale, base: URL) {
 export function projectData(project: Project, site: Site, locale: Locale, base: URL) {
   const title = pick(project.title, locale);
   const url = new URL(projectPath(locale, project.slug), base).href;
+  const author = isSample(project) ? null : site;
   const cover = coverOf(project);
   const images = cover ? [cover, ...project.images.filter((image) => image !== cover)] : [];
   return graph(
@@ -67,8 +68,8 @@ export function projectData(project: Project, site: Site, locale: Locale, base: 
       dateCreated: project.year,
       locationCreated: project.place && { '@type': 'Place', name: project.place },
       inLanguage: locale,
-      creator: { '@type': 'Person', '@id': personId(base), name: site.name },
-      image: images.map((image) => imageNode(image, title, site, locale, base)),
+      creator: author && { '@type': 'Person', '@id': personId(base), name: author.name },
+      image: images.map((image) => imageNode(image, title, author, locale, base)),
     },
     {
       '@type': 'BreadcrumbList',

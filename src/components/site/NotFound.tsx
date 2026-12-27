@@ -5,11 +5,13 @@ import styles from './Page.module.css';
 export function NotFound({ locale }: { locale: Locale }) {
   const t = dictionary[locale];
   return (
-    <>
-      <h1 className={styles.title}>{t.missingTitle}</h1>
-      <p className={styles.note}>
-        {t.missingText} <Link href={routes[locale].projects}>{t.allProjects}</Link>
-      </p>
-    </>
+    <div className={styles.page}>
+      <div className={styles.head}>
+        <h1>{t.missingTitle}</h1>
+        <p>
+          {t.missingText} <Link href={routes[locale].projects}>{t.allProjects}</Link>
+        </p>
+      </div>
+    </div>
   );
 }

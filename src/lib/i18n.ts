@@ -3,6 +3,10 @@ export type Localized = { pl: string; en: string };
 
 export const pick = (text: Localized, locale: Locale) => text[locale].trim() || text.pl;
 
+const HANGING = /(?<=^|[\s(„])([aiouwz]|do|na|od|po|za|ze|we)\s+/gi;
+
+export const typeset = (text: string) => text.replace(HANGING, '$1\u00a0');
+
 export const routes = {
   pl: { home: '/', projects: '/projekty', about: '/o-mnie' },
   en: { home: '/en', projects: '/en/projects', about: '/en/about' },
@@ -18,10 +22,21 @@ export const dictionary = {
     skip: 'Przejdź do treści',
     menu: 'Główne menu',
     allProjects: 'Wszystkie projekty',
+    projectsTitle: 'Projekty architektoniczne',
     nextProject: 'Następny projekt',
-    cutTo: 'Przetnij do projektu',
-    scale: 'Skala',
-    scaleHint: 'Wielkość miniatur',
+    enter: 'Wejdź do środka',
+    seeProject: 'Zobacz projekt',
+    sample: 'przykład',
+    drawings: 'Rzut i elewacje',
+    turnPlan: 'Obróć rzut',
+    turnOnlyHint: 'Przeciągnij, żeby obrócić.',
+    turnHint: 'Przeciągnij, żeby obrócić. Strona, która ma zdjęcie, zamieni się w nie.',
+    backToPlan: 'Rzut',
+    sides: ['Z przodu', 'Z prawej', 'Z tyłu', 'Z lewej'],
+    experience: 'Doświadczenie',
+    education: 'Wykształcenie',
+    awards: 'Konkursy i nagrody',
+    software: 'Programy',
     everything: 'Wszystkie',
     filter: 'Rodzaj projektu',
     place: 'Miejsce',
@@ -38,7 +53,7 @@ export const dictionary = {
     write: 'Napisz do mnie',
     phone: 'Telefon',
     empty: 'Projekty pojawią się tu wkrótce.',
-    missingTitle: 'Tej strony nie ma w dokumentacji',
+    missingTitle: 'Za tymi drzwiami nic nie ma',
     missingText: 'Adres mógł się zmienić albo projekt został ukryty.',
   },
   en: {
@@ -48,10 +63,21 @@ export const dictionary = {
     skip: 'Skip to content',
     menu: 'Main menu',
     allProjects: 'All projects',
+    projectsTitle: 'Architecture projects',
     nextProject: 'Next project',
-    cutTo: 'Cut to project',
-    scale: 'Scale',
-    scaleHint: 'Thumbnail size',
+    enter: 'Step inside',
+    seeProject: 'See project',
+    sample: 'sample',
+    drawings: 'Plan and elevations',
+    turnPlan: 'Turn the plan',
+    turnOnlyHint: 'Drag to turn it.',
+    turnHint: 'Drag to turn it. A side that has a photo turns into it.',
+    backToPlan: 'Plan',
+    sides: ['Front', 'Right', 'Back', 'Left'],
+    experience: 'Experience',
+    education: 'Education',
+    awards: 'Competitions and awards',
+    software: 'Software',
     everything: 'All',
     filter: 'Project type',
     place: 'Place',
@@ -68,7 +94,7 @@ export const dictionary = {
     write: 'Write to me',
     phone: 'Phone',
     empty: 'Projects will appear here soon.',
-    missingTitle: 'This sheet is not in the set',
+    missingTitle: 'There is nothing behind this door',
     missingText: 'The address may have changed or the project is hidden.',
   },
 } as const;

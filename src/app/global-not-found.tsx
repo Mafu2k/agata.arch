@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: '404' };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="pl" className={fontClasses}>
+    <html lang="pl" className={fontClasses} data-theme="noc">
       <body>
         <main>
           <NotFound locale="pl" />

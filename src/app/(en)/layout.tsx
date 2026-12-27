@@ -6,12 +6,12 @@ import { fontClasses } from '@/app/fonts';
 import '@/app/globals.css';
 
 export const generateMetadata = () => layoutMetadata('en');
-export const viewport: Viewport = { themeColor: '#d2d5d2' };
+export const viewport: Viewport = { themeColor: '#0c0d0c', colorScheme: 'dark' };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const { site } = await getPublicContent();
   return (
-    <html lang="en" className={fontClasses}>
+    <html lang="en" className={fontClasses} data-theme="noc">
       <body>
         <SiteShell site={site} locale="en">
           {children}

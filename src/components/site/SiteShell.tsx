@@ -13,7 +13,7 @@ export function SiteShell({ site, locale, children }: { site: Site; locale: Loca
         {t.skip}
       </a>
       <header className={styles.header} style={{ viewTransitionName: 'site-header' }}>
-        <Link className={styles.name} href={routes[locale].home} transitionTypes={['cut']}>
+        <Link className={styles.name} href={routes[locale].home} transitionTypes={['door']}>
           {site.name}
         </Link>
         <HeaderNav locale={locale} />
