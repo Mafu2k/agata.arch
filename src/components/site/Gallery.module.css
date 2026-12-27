@@ -1,0 +1,102 @@
+.gallery {
+  --gap: clamp(0.5rem, 1vw, 1rem);
+  display: grid;
+  gap: var(--gap);
+  padding: 0 var(--margin) clamp(5rem, 10vw, 9rem);
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+}
+
+.tile {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.row > .tile:only-child {
+  flex: 0 1 min(100%, calc(var(--ratio) * 90svh));
+}
+
+.tile img {
+  width: 100%;
+  height: auto;
+}
+
+.tile[data-drawing] {
+  background: var(--papier);
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: var(--tusz);
+  color: var(--papier);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--papier);
+}
+
+.lightbox img {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.backdrop {
+  grid-area: 1 / 1;
+  background: none;
+  border: 0;
+  cursor: zoom-out;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.5rem var(--margin);
+}
+
+.bar p {
+  flex: 1 1 12rem;
+}
+
+.bar button {
+  padding: 0.75rem 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 45rem) {
+  .row {
+    flex-direction: column;
+  }
+
+  .row > .tile,
+  .row > .tile:only-child {
+    flex: none;
+    width: 100%;
+  }
+}

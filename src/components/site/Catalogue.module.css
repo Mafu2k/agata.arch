@@ -1,0 +1,133 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0 var(--margin) clamp(2rem, 4vw, 3.5rem);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.group button {
+  padding: 0.6rem 0;
+  background: none;
+  border: 0;
+  color: var(--grafit);
+}
+
+.group button:hover {
+  color: var(--tusz);
+}
+
+.group button[aria-pressed='true'] {
+  color: var(--tusz);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.scales {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  padding: 0 var(--margin) clamp(5rem, 10vw, 9rem);
+}
+
+.grid[data-scale='500'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 28vw), 1fr));
+  --below: 2.5rem;
+  column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.grid[data-scale='200'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+  --below: clamp(2.5rem, 5vw, 4.5rem);
+  column-gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.grid[data-scale='50'] {
+  grid-template-columns: 1fr;
+  --below: clamp(3rem, 7vw, 6rem);
+}
+
+.item {
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+.link {
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  text-decoration: none;
+}
+
+.image {
+  align-self: end;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  align-self: start;
+  margin-bottom: var(--below);
+  padding: 0.85rem 0 0;
+  transition:
+    padding 350ms var(--cut),
+    color 200ms;
+  isolation: isolate;
+}
+
+.caption::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 0.4rem;
+  background: var(--poche);
+  transition: height 350ms var(--cut);
+}
+
+.link:hover .caption,
+.link:focus-visible .caption {
+  color: #fff;
+  padding-inline: 0.85rem;
+}
+
+.link:hover .caption::before,
+.link:focus-visible .caption::before {
+  height: calc(100% + 0.5rem);
+}
+
+.title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.grid[data-scale='500'] .title {
+  font-size: 1.0625rem;
+}
+
+.grid[data-scale='500'] .meta {
+  font-size: 0.875rem;
+}
+
+.grid[data-scale='50'] .title {
+  font-size: var(--step-2);
+}
