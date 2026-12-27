@@ -145,7 +145,7 @@
 }
 
 .primary:hover {
-  background: #37423f;
+  background: var(--grafit);
 }
 
 .primary:disabled {
@@ -359,6 +359,110 @@
   text-decoration: none;
 }
 
+.board {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.board img {
+  width: 100%;
+  height: auto;
+}
+
+.board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.corner {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(var(--lampa) 0 0.45rem, var(--noc) 0.5rem 0.62rem, transparent 0.68rem);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.corner:active {
+  cursor: grabbing;
+}
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.preview canvas {
+  width: min(30rem, 100%);
+  height: auto;
+}
+
+.turntable {
+  padding-bottom: 1rem;
+  color: var(--len);
+  overflow: clip;
+}
+
+.side {
+  border-top: 1px solid var(--linia);
+  padding-top: 0.75rem;
+}
+
+.side[open] > * + * {
+  margin-top: 1rem;
+}
+
+.side summary {
+  padding-block: 0.5rem;
+}
+
+.side summary span {
+  margin-left: 0.75rem;
+  font-family: var(--font-text), sans-serif;
+  font-size: 1rem;
+  color: var(--grafit);
+}
+
+.side .drop {
+  min-height: 7rem;
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.photos p {
+  flex: 1 0 100%;
+}
+
+.photos button:not(.plain) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.photos img {
+  width: 8rem;
+  height: 5.5rem;
+  object-fit: cover;
+}
+
+.photos button[aria-pressed='true'] {
+  outline: 3px solid var(--tusz);
+  outline-offset: 3px;
+}
+
 .palette {
   display: flex;
   flex-wrap: wrap;
@@ -394,7 +498,7 @@
 
 .sample {
   padding: 1.25rem;
-  color: #fff;
+  color: var(--len);
   font-family: var(--font-display), Georgia, serif;
   font-size: var(--step-2);
   line-height: 1;

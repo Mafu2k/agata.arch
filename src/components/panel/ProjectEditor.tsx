@@ -10,6 +10,8 @@ import type { Project, ProjectImage } from '@/lib/content/schema';
 import { kinds, projectPath, statuses } from '@/lib/i18n';
 import { Check, Field, Select } from './fields';
 import { ImagePicker } from './ImagePicker';
+import { ModelEditor } from './ModelEditor';
+import { OpeningEditor } from './OpeningEditor';
 import styles from './Panel.module.css';
 import { useUnsavedWarning } from './useUnsavedWarning';
 
@@ -19,10 +21,12 @@ export function ProjectEditor({ initial }: { initial: Project }) {
   const [saved, setSaved] = useState(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
-  const [uploading, setUploading] = useState(false);
+  const [uploads, setUploads] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [dragged, setDragged] = useState<number | null>(null);
   const [saving, startSaving] = useTransition();
+  const uploading = uploads > 0;
+  const trackUpload = (isStarting: boolean) => setUploads((count) => count + (isStarting ? 1 : -1));
   const dirty = project !== saved;
   const isNew = !saved.updatedAt && !saved.slug;
   const cover = coverOf(project);
@@ -84,7 +88,7 @@ export function ProjectEditor({ initial }: { initial: Project }) {
           multiple
           label="Przeciągnij tu zdjęcia albo kliknij, żeby je wybrać"
           hint="JPG lub PNG. Możesz dodać kilka naraz, zmniejszą się same."
-          onBusy={setUploading}
+          onBusy={trackUpload}
           onAdd={(image) => {
             setMessage('');
             setProject((current) => ({ ...current, images: [...current.images, image] }));
@@ -146,6 +150,41 @@ export function ProjectEditor({ initial }: { initial: Project }) {
         </ol>
       </section>
 
+      {cover && (
+        <section className={styles.section}>
+          <h2>Przejście przez okno</h2>
+          <p>
+            Na stronie głównej kamera wlatuje w to miejsce okładki i wychodzi w następnym projekcie. Przeciągnij cztery kropki na
+            rogi okna albo drzwi. Bez zaznaczenia zdjęcia przenikają się.
+          </p>
+          <OpeningEditor
+            cover={cover}
+            beyond={project.images.find((image) => image !== cover && !image.drawing) ?? cover}
+            onChange={(opening) => setImage(cover.id, { opening })}
+          />
+        </section>
+      )}
+
+      <section className={styles.section}>
+        <h2>Rzut do obracania</h2>
+        <p>
+          Na stronie projektu rzut można obrócić jak makietę. Elewacje stają wtedy na swoich krawędziach, a ściana ze zdjęciem
+          zamienia się w to zdjęcie. Możesz dodać sam rzut albo pominąć tę część.
+        </p>
+        <ModelEditor
+          model={project.model}
+          images={project.images}
+          cover={cover}
+          title={project.title.pl}
+          color={colorOf(project)}
+          onBusy={trackUpload}
+          onChange={(update) => {
+            setMessage('');
+            setProject((current) => ({ ...current, model: update(current.model) }));
+          }}
+        />
+      </section>
+
       <section className={styles.section}>
         <h2>Opis</h2>
         <Field
@@ -202,7 +241,7 @@ export function ProjectEditor({ initial }: { initial: Project }) {
 
       <section className={styles.section}>
         <h2>Kolor projektu</h2>
-        <p>Bierze się sam z okładki. Możesz wybrać inny, a zbyt jasny trochę przyciemnię, żeby biały tytuł był czytelny.</p>
+        <p>To kolor ściany za opisem i zdjęciami na stronie projektu. Bierze się sam z okładki, a strona go przyciemnia, żeby tekst był czytelny.</p>
         <div className={styles.palette}>
           {palette.map((color) => (
             <button
@@ -224,7 +263,7 @@ export function ProjectEditor({ initial }: { initial: Project }) {
             </button>
           )}
         </div>
-        <div className={styles.sample} style={{ background: colorOf(project) }}>
+        <div className={styles.sample} style={{ background: `color-mix(in oklab, ${colorOf(project)} 46%, var(--noc))` }}>
           {project.title.pl || 'Tytuł projektu'}
         </div>
       </section>

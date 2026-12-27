@@ -23,6 +23,7 @@ const emptyProject = (id: string): Project => ({
   description: { pl: '', en: '' },
   images: [],
   coverId: '',
+  model: null,
   color: '',
   visible: true,
   featured: true,

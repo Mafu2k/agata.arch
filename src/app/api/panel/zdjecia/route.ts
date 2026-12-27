@@ -1,6 +1,6 @@
 import { hasSession } from '@/lib/auth/session';
 import { saveImage, StorageMissingError } from '@/lib/content/store';
-import { processImage, UnsupportedImageError } from '@/lib/images';
+import { processDrawing, processImage, UnsupportedImageError } from '@/lib/images';
 
 export const maxDuration = 60;
 
@@ -24,9 +24,10 @@ export async function POST(request: Request) {
   try {
     const body = Buffer.from(await request.arrayBuffer());
     if (body.length > MAX_BYTES) return refuse(413, 'To zdjęcie jest za duże.');
-    const { data, width, height, color } = await processImage(body);
+    const drawing = new URL(request.url).searchParams.has('rysunek');
+    const { data, width, height, color } = await (drawing ? processDrawing(body) : processImage(body));
     const { id, src } = await saveImage(data);
-    return Response.json({ id, src, width, height, color, alt: { pl: '', en: '' }, drawing: false });
+    return Response.json({ id, src, width, height, color, alt: { pl: '', en: '' }, drawing, opening: null });
   } catch (error) {
     if (error instanceof UnsupportedImageError) {
       return refuse(415, 'Nie da się odczytać tego pliku. Zapisz go jako JPG albo PNG.');

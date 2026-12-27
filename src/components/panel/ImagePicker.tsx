@@ -9,11 +9,12 @@ type ImagePickerProps = {
   label: string;
   hint: string;
   multiple?: boolean;
+  drawing?: boolean;
   onAdd: (image: ProjectImage) => void;
   onBusy: (busy: boolean) => void;
 };
 
-export function ImagePicker({ label, hint, multiple, onAdd, onBusy }: ImagePickerProps) {
+export function ImagePicker({ label, hint, multiple, drawing = false, onAdd, onBusy }: ImagePickerProps) {
   const inputId = useId();
   const [progress, setProgress] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
@@ -25,9 +26,9 @@ export function ImagePicker({ label, hint, multiple, onAdd, onBusy }: ImagePicke
     setErrors([]);
     onBusy(true);
     for (const [index, file] of files.entries()) {
-      setProgress(files.length > 1 ? `Dodaję zdjęcie ${index + 1} z ${files.length}` : 'Dodaję zdjęcie');
+      setProgress(files.length > 1 ? `Dodaję zdjęcie ${index + 1} z ${files.length}` : drawing ? 'Dodaję rysunek' : 'Dodaję zdjęcie');
       try {
-        onAdd(await uploadImage(file));
+        onAdd(await uploadImage(file, drawing));
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Nie udało się dodać zdjęcia.';
         setErrors((previous) => [...previous, message]);

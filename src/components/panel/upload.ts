@@ -50,9 +50,9 @@ async function shrink(file: File): Promise<Blob> {
   }
 }
 
-export async function uploadImage(file: File): Promise<ProjectImage> {
+export async function uploadImage(file: File, drawing = false): Promise<ProjectImage> {
   const body = await shrink(file);
-  const response = await fetch('/api/panel/zdjecia', {
+  const response = await fetch(`/api/panel/zdjecia${drawing ? '?rysunek' : ''}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/octet-stream' },
     body,
