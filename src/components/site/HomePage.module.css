@@ -1,0 +1,92 @@
+.intro {
+  padding: clamp(5rem, 14vw, 12rem) var(--margin);
+}
+
+.lead {
+  max-width: 24ch;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.index {
+  padding: 0 var(--margin) clamp(5rem, 12vw, 10rem);
+}
+
+.heading {
+  font-size: var(--step-2);
+  margin-bottom: 1.5rem;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) 4rem;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0 0.85rem 1.75rem;
+  text-decoration: none;
+  transition:
+    color 250ms,
+    padding 400ms var(--cut);
+  isolation: isolate;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(100% - 0.75rem) 0 0;
+  background: var(--poche);
+  transition: inset 400ms var(--cut);
+}
+
+.row:hover,
+.row:focus-visible {
+  color: #fff;
+}
+
+.row:hover::before,
+.row:focus-visible::before {
+  inset: 0;
+}
+
+.row > :last-child {
+  text-align: right;
+  padding-right: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--step-1);
+  line-height: 1.15;
+}
+
+.catalogue {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: var(--step-1);
+}
+
+.empty {
+  padding: 0 var(--margin) 6rem;
+  font-size: var(--step-1);
+}
+
+@media (max-width: 45rem) {
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .kind {
+    display: none;
+  }
+
+  .place {
+    grid-row: 2;
+    grid-column: 1;
+  }
+}

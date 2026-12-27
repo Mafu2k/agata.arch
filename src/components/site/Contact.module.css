@@ -1,0 +1,39 @@
+.contact {
+  background: var(--tusz);
+  color: var(--papier);
+  padding: clamp(3rem, 8vw, 7rem) var(--margin) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.contact :focus-visible {
+  outline-color: var(--papier);
+}
+
+.heading {
+  font-size: var(--step-1);
+  margin-bottom: 0.75rem;
+}
+
+.email {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.6rem, 0.6rem + 5vw, 6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  text-decoration: underline;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: clamp(3rem, 8vw, 7rem);
+}
+
+.details a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
