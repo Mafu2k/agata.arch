@@ -35,6 +35,13 @@ const applied = (from: Quad, to: Quad) => {
 };
 
 describe('obracany rzut', () => {
+  it('rysunki przekształca na płasko, żeby cienkie linie się wygładzały, a zdjęcia z perspektywą', () => {
+    const wall = wallQuad(projector(solid, stage, { turn: 32, tilt: 30, settle: 0, reveal: 0 }), solid, 0);
+    const box: Quad = [[0, 0], [1000, 0], [1000, 400], [0, 400]];
+    expect(toMatrix(box, wall)).toMatch(/^matrix\(/);
+    expect(toMatrix([[0, 0], [1000, 40], [1000, 380], [0, 400]], wall)).toMatch(/^matrix3d\(/);
+  });
+
   it('na płasko zachowuje proporcje rysunku i mieści się w kadrze', () => {
     const [topLeft, topRight, bottomRight] = planQuad(projector(solid, stage, { turn: 0, tilt: 90, settle: 1, reveal: 0 }), solid);
     const [width, height] = [topRight[0] - topLeft[0], bottomRight[1] - topRight[1]];
@@ -156,4 +163,11 @@ describe('nietypowe rysunki', () => {
     expect(photoOf({ ...model, sides }, [photo], 0)).toBe(photo);
     expect(photoOf({ ...model, sides }, [{ ...photo, drawing: true }], 0)).toBeUndefined();
   });
+});
+
+it('rysunek zachowuje szerokość do 4000 px', async () => {
+  const svg = (side: number) =>
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${side}" height="400"><rect width="${side}" height="400" fill="#fff"/><rect x="50" y="50" width="${side - 100}" height="300" fill="none" stroke="#000" stroke-width="6"/></svg>`);
+  expect((await processDrawing(await sharp(svg(3800)).png().toBuffer())).width).toBe(3706);
+  expect((await processDrawing(await sharp(svg(5000)).png().toBuffer())).width).toBe(4000);
 });

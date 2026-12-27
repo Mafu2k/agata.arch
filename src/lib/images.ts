@@ -8,7 +8,7 @@ const MAX_PIXELS = 60_000_000;
 
 export class UnsupportedImageError extends Error {}
 
-const DRAWING_SIDE = 2000;
+const DRAWING_SIDE = 4000;
 const DRAWING_COLOR = '#55524c';
 const LINE_COLOR = '#f6f2ea';
 const FAINTEST_LINE = 40;

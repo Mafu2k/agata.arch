@@ -98,8 +98,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-laka-rzut',
           src: '/przyklad/rysunek-laka-rzut.webp',
-          width: 1500,
-          height: 550,
+          width: 3000,
+          height: 1100,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -113,8 +113,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-laka-1',
               src: '/przyklad/rysunek-laka-1.webp',
-              width: 1500,
-              height: 295,
+              width: 3000,
+              height: 590,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -135,8 +135,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-laka-2',
               src: '/przyklad/rysunek-laka-2.webp',
-              width: 1500,
-              height: 805,
+              width: 3000,
+              height: 1609,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -152,8 +152,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-laka-3',
               src: '/przyklad/rysunek-laka-3.webp',
-              width: 1500,
-              height: 295,
+              width: 3000,
+              height: 590,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -169,8 +169,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-laka-4',
               src: '/przyklad/rysunek-laka-4.webp',
-              width: 1500,
-              height: 805,
+              width: 3000,
+              height: 1609,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -257,8 +257,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-drewno-rzut',
           src: '/przyklad/rysunek-drewno-rzut.webp',
-          width: 1135,
-          height: 1500,
+          width: 2270,
+          height: 3000,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -272,8 +272,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-drewno-1',
               src: '/przyklad/rysunek-drewno-1.webp',
-              width: 1500,
-              height: 938,
+              width: 3000,
+              height: 1875,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -294,8 +294,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-drewno-2',
               src: '/przyklad/rysunek-drewno-2.webp',
-              width: 1500,
-              height: 709,
+              width: 3000,
+              height: 1419,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -311,8 +311,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-drewno-3',
               src: '/przyklad/rysunek-drewno-3.webp',
-              width: 1500,
-              height: 938,
+              width: 3000,
+              height: 1875,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -328,8 +328,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-drewno-4',
               src: '/przyklad/rysunek-drewno-4.webp',
-              width: 1500,
-              height: 709,
+              width: 3000,
+              height: 1419,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -416,8 +416,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-las-rzut',
           src: '/przyklad/rysunek-las-rzut.webp',
-          width: 1500,
-          height: 844,
+          width: 3000,
+          height: 1688,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -431,8 +431,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-las-1',
               src: '/przyklad/rysunek-las-1.webp',
-              width: 1500,
-              height: 384,
+              width: 3000,
+              height: 769,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -453,8 +453,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-las-2',
               src: '/przyklad/rysunek-las-2.webp',
-              width: 1500,
-              height: 683,
+              width: 3000,
+              height: 1367,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -470,8 +470,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-las-3',
               src: '/przyklad/rysunek-las-3.webp',
-              width: 1500,
-              height: 384,
+              width: 3000,
+              height: 769,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -487,8 +487,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-las-4',
               src: '/przyklad/rysunek-las-4.webp',
-              width: 1500,
-              height: 683,
+              width: 3000,
+              height: 1367,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -562,8 +562,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-sala-rzut',
           src: '/przyklad/rysunek-sala-rzut.webp',
-          width: 1500,
-          height: 1050,
+          width: 3000,
+          height: 2100,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -577,8 +577,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-sala-1',
               src: '/przyklad/rysunek-sala-1.webp',
-              width: 1500,
-              height: 645,
+              width: 3000,
+              height: 1290,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -599,8 +599,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-sala-2',
               src: '/przyklad/rysunek-sala-2.webp',
-              width: 1500,
-              height: 921,
+              width: 3000,
+              height: 1843,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -616,8 +616,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-sala-3',
               src: '/przyklad/rysunek-sala-3.webp',
-              width: 1500,
-              height: 645,
+              width: 3000,
+              height: 1290,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -633,8 +633,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-sala-4',
               src: '/przyklad/rysunek-sala-4.webp',
-              width: 1500,
-              height: 921,
+              width: 3000,
+              height: 1843,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -721,8 +721,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-taras-rzut',
           src: '/przyklad/rysunek-taras-rzut.webp',
-          width: 1500,
-          height: 1286,
+          width: 3000,
+          height: 2571,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -736,8 +736,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-taras-1',
               src: '/przyklad/rysunek-taras-1.webp',
-              width: 1500,
-              height: 943,
+              width: 3000,
+              height: 1886,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -758,8 +758,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-taras-2',
               src: '/przyklad/rysunek-taras-2.webp',
-              width: 1500,
-              height: 1100,
+              width: 3000,
+              height: 2200,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -775,8 +775,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-taras-3',
               src: '/przyklad/rysunek-taras-3.webp',
-              width: 1500,
-              height: 943,
+              width: 3000,
+              height: 1886,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -792,8 +792,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-taras-4',
               src: '/przyklad/rysunek-taras-4.webp',
-              width: 1500,
-              height: 1100,
+              width: 3000,
+              height: 2200,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -880,8 +880,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-cienie-rzut',
           src: '/przyklad/rysunek-cienie-rzut.webp',
-          width: 1125,
-          height: 1500,
+          width: 2250,
+          height: 3000,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -895,8 +895,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-cienie-1',
               src: '/przyklad/rysunek-cienie-1.webp',
-              width: 1500,
-              height: 813,
+              width: 3000,
+              height: 1625,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -917,8 +917,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-cienie-2',
               src: '/przyklad/rysunek-cienie-2.webp',
-              width: 1500,
-              height: 609,
+              width: 3000,
+              height: 1219,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -934,8 +934,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-cienie-3',
               src: '/przyklad/rysunek-cienie-3.webp',
-              width: 1500,
-              height: 813,
+              width: 3000,
+              height: 1625,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -951,8 +951,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-cienie-4',
               src: '/przyklad/rysunek-cienie-4.webp',
-              width: 1500,
-              height: 609,
+              width: 3000,
+              height: 1219,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -1039,8 +1039,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-ulica-rzut',
           src: '/przyklad/rysunek-ulica-rzut.webp',
-          width: 1500,
-          height: 1250,
+          width: 3000,
+          height: 2500,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -1054,8 +1054,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-ulica-1',
               src: '/przyklad/rysunek-ulica-1.webp',
-              width: 1500,
-              height: 1063,
+              width: 3000,
+              height: 2125,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -1076,8 +1076,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-ulica-2',
               src: '/przyklad/rysunek-ulica-2.webp',
-              width: 1500,
-              height: 1275,
+              width: 3000,
+              height: 2550,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -1093,8 +1093,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-ulica-3',
               src: '/przyklad/rysunek-ulica-3.webp',
-              width: 1500,
-              height: 1063,
+              width: 3000,
+              height: 2125,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -1110,8 +1110,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-ulica-4',
               src: '/przyklad/rysunek-ulica-4.webp',
-              width: 1500,
-              height: 1275,
+              width: 3000,
+              height: 2550,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -1185,8 +1185,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-muzeum-rzut',
           src: '/przyklad/rysunek-muzeum-rzut.webp',
-          width: 955,
-          height: 1500,
+          width: 1909,
+          height: 3000,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -1200,8 +1200,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-muzeum-1',
               src: '/przyklad/rysunek-muzeum-1.webp',
-              width: 1500,
-              height: 1500,
+              width: 3000,
+              height: 3000,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -1222,8 +1222,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-muzeum-2',
               src: '/przyklad/rysunek-muzeum-2.webp',
-              width: 1500,
-              height: 955,
+              width: 3000,
+              height: 1909,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -1239,8 +1239,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-muzeum-3',
               src: '/przyklad/rysunek-muzeum-3.webp',
-              width: 1500,
-              height: 1500,
+              width: 3000,
+              height: 3000,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -1256,8 +1256,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-muzeum-4',
               src: '/przyklad/rysunek-muzeum-4.webp',
-              width: 1500,
-              height: 955,
+              width: 3000,
+              height: 1909,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',
@@ -1331,8 +1331,8 @@ export const seedContent: Content = {
         plan: {
           id: 'rysunek-kwiaty-rzut',
           src: '/przyklad/rysunek-kwiaty-rzut.webp',
-          width: 1250,
-          height: 1500,
+          width: 2500,
+          height: 3000,
           color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
@@ -1346,8 +1346,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-kwiaty-1',
               src: '/przyklad/rysunek-kwiaty-1.webp',
-              width: 1500,
-              height: 1320,
+              width: 3000,
+              height: 2640,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja frontowa',
@@ -1368,8 +1368,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-kwiaty-2',
               src: '/przyklad/rysunek-kwiaty-2.webp',
-              width: 1500,
-              height: 1100,
+              width: 3000,
+              height: 2200,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja prawa',
@@ -1385,8 +1385,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-kwiaty-3',
               src: '/przyklad/rysunek-kwiaty-3.webp',
-              width: 1500,
-              height: 1320,
+              width: 3000,
+              height: 2640,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja tylna',
@@ -1402,8 +1402,8 @@ export const seedContent: Content = {
             drawing: {
               id: 'rysunek-kwiaty-4',
               src: '/przyklad/rysunek-kwiaty-4.webp',
-              width: 1500,
-              height: 1100,
+              width: 3000,
+              height: 2200,
               color: '#55524c',
               alt: {
                 pl: 'Elewacja lewa',

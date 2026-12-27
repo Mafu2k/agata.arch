@@ -119,6 +119,8 @@ function solve(rows: number[][], values: number[]) {
   return values.map((value, index) => value / rows[index][index]);
 }
 
+const NO_PERSPECTIVE = 1e-8;
+
 export function homography(from: Quad, to: Quad) {
   const rows: number[][] = [];
   const values: number[] = [];
@@ -132,7 +134,10 @@ export function homography(from: Quad, to: Quad) {
 
 export function toMatrix(from: Quad, to: Quad) {
   const h = homography(from, to);
-  return h && `matrix3d(${[h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].join(',')})`;
+  if (!h) return h;
+  const isFlat = Math.hypot(h[6], h[7]) < NO_PERSPECTIVE;
+  if (isFlat) return `matrix(${[h[0], h[3], h[1], h[4], h[2], h[5]].map((value) => value.toFixed(6)).join(',')})`;
+  return `matrix3d(${[h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].join(',')})`;
 }
 
 export const boxQuad = ({ width, height }: Size): Quad => [

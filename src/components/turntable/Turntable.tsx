@@ -28,6 +28,7 @@ import {
 import styles from './Turntable.module.css';
 
 const BASE_WIDTH = 1000;
+const DRAWING_SIZES = '(max-width: 45rem) 100vw, 90vw';
 const PLAN: Pose = { turn: 0, tilt: 90, settle: 1, reveal: 0 };
 const OPEN: Pose = { turn: 32, tilt: 30, settle: 0, reveal: 0 };
 const TILT = { min: 6, max: 74 };
@@ -250,7 +251,8 @@ export function Turntable({ model, images, title, locale }: TurntableProps) {
           width={model.plan.width}
           height={model.plan.height}
           alt={`${pick(model.plan.alt, locale) || t.backToPlan}, ${title}`}
-          sizes="(max-width: 45rem) 100vw, 60rem"
+          sizes={DRAWING_SIZES}
+          quality={88}
           draggable={false}
         />
         {model.sides.map(({ drawing }, side) =>
@@ -265,7 +267,8 @@ export function Turntable({ model, images, title, locale }: TurntableProps) {
               width={drawing.width}
               height={drawing.height}
               alt=""
-              sizes="(max-width: 45rem) 100vw, 60rem"
+              sizes={DRAWING_SIZES}
+              quality={88}
               draggable={false}
             />
           ) : (
