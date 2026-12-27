@@ -17,13 +17,13 @@ Strona działa pod `http://localhost:3000`, panel pod `/panel`. Bez Vercel Blob 
 ## Wdrożenie na Vercel
 
 1. Zaimportuj repozytorium jako nowy projekt.
-2. W zakładce Storage utwórz magazyn Blob z dostępem publicznym i podłącz go do projektu.
-3. W Settings, Environment Variables dodaj `PANEL_PASSWORD`, `PANEL_SECRET` i `SITE_URL` (opis w `.env.example`).
+2. W zakładce Storage utwórz magazyn Blob z dostępem publicznym i podłącz go tylko do środowiska Production.
+3. W Settings, Environment Variables dodaj `PANEL_PASSWORD` i `PANEL_SECRET` (opis w `.env.example`).
 4. Podłącz domenę w Settings, Domains.
-5. Wdróż projekt jeszcze raz, żeby zmienne zaczęły działać.
+5. Wdróż projekt jeszcze raz, żeby zmienne i domena zaczęły działać.
 6. Zgłoś `https://twojadomena.pl/sitemap.xml` w Google Search Console.
 
-Wdrożenia podglądowe korzystają z tego samego magazynu, więc zapis w ich panelu zmienia też stronę główną.
+Wdrożenia podglądowe nie mają magazynu, więc pokazują projekty przykładowe i nie zmienią treści na stronie głównej.
 
 ## Panel
 
