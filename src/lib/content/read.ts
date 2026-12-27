@@ -5,13 +5,14 @@ import { readContent } from './store';
 
 export const CONTENT_TAG = 'tresc';
 
+const freshInEveryBuild = process.env.BUILD_STAMP ?? '';
+
 export const getPublicContent = unstable_cache(
   async () => {
     const { site, projects } = await readContent();
     return { site, projects: projects.filter(isPublic) };
   },
-  // Pamięć podręczna przeżywa kolejne buildy, więc bez znacznika nowe wdrożenie mogłoby pokazać starą treść.
-  ['tresc-publiczna', process.env.BUILD_STAMP ?? ''],
+  ['tresc-publiczna', freshInEveryBuild],
   { tags: [CONTENT_TAG] },
 );
 

@@ -7,402 +7,1421 @@ export const seedContent: Content = {
     name: 'agata.arch',
     role: {
       pl: 'Architektka',
-      en: 'Architect'
+      en: 'Architect',
+    },
+    headline: {
+      pl: 'Architektura, do której można wejść',
+      en: 'Architecture you can walk into',
     },
     lead: {
-      pl: 'Projektuję domy i budynki publiczne. Pracę zaczynam od przekroju, bo widać na nim, czy budynek działa.',
-      en: 'I design houses and public buildings. I start with the section, because it shows whether a building works.'
+      pl: 'Projektuję domy, wnętrza i budynki publiczne. Tutaj przechodzisz z jednego do drugiego przez drzwi i okna.',
+      en: 'I design houses, interiors and public buildings. Here you walk from one to the next through doors and windows.',
     },
-    bio: {
-      pl: 'To jest miejsce na kilka zdań o sobie: skąd jesteś, co skończyłaś, przy czym pracujesz i czego szukasz.\n\nTen tekst zmienisz w panelu, w zakładce „O mnie”.',
-      en: 'This is the place for a few sentences about you.'
-    },
+    bio: { pl: '', en: '' },
+    experience: { pl: '', en: '' },
+    education: { pl: '', en: '' },
+    awards: { pl: '', en: '' },
+    software: '',
     portrait: null,
-    email: 'kontakt@example.com',
+    email: 'agatka.wierus@outlook.com',
     phone: '',
     city: '',
     instagram: '',
     linkedin: '',
-    behance: ''
+    behance: '',
   },
   projects: [
     {
-      id: 'przyklad-biblioteka',
-      slug: 'biblioteka-z-cegly',
+      id: 'przyklad-dom-na-lace',
+      slug: 'dom-na-lace',
       title: {
-        pl: 'Biblioteka z cegły',
-        en: 'Brick library'
+        pl: 'Dom na łące',
+        en: 'Meadow house',
       },
-      place: 'Katowice',
-      year: '2026',
-      kind: 'publiczny',
-      status: 'koncepcja',
-      area: '2 400 m²',
-      team: '',
-      description: {
-        pl: 'Budynek ma cztery kondygnacje i elewację z ceglanych żeber. Na parterze żebra stoją rzadko i zostawiają wejście z placu. Wyżej gęstnieją i osłaniają czytelnie od słońca.\n\nProjekt przykładowy. Zastąpią go prawdziwe prace.',
-        en: 'A four-storey building with a facade of brick fins. They are widely spaced on the ground floor, where people come in from the square, and closer together above to shade the reading rooms.\n\nSample project, to be replaced by real work.'
-      },
-      images: [
-        {
-          id: 'biblioteka-widok',
-          src: '/przyklad/biblioteka-widok.webp',
-          width: 1800,
-          height: 1200,
-          color: '#8c584d',
-          alt: {
-            pl: 'Czerwony budynek na planie prostokąta, widok od narożnika',
-            en: 'Red rectangular building seen from the corner'
-          },
-          drawing: false
-        },
-        {
-          id: 'biblioteka-przekroj',
-          src: '/przyklad/biblioteka-przekroj.webp',
-          width: 2040,
-          height: 1200,
-          color: '#904031',
-          alt: {
-            pl: 'Przekrój przez schody i cztery kondygnacje',
-            en: 'Section through the stairs and four floors'
-          },
-          drawing: true
-        },
-        {
-          id: 'biblioteka-detal',
-          src: '/przyklad/biblioteka-detal.webp',
-          width: 1800,
-          height: 1200,
-          color: '#a34f3a',
-          alt: {
-            pl: 'Żebra elewacji widziane z dołu',
-            en: 'Facade fins seen from below'
-          },
-          drawing: false
-        }
-      ],
-      coverId: 'biblioteka-widok',
-      color: '#9c4433',
-      visible: true,
-      featured: true,
-      updatedAt: ''
-    },
-    {
-      id: 'przyklad-laznia',
-      slug: 'laznia-miejska',
-      title: {
-        pl: 'Łaźnia miejska',
-        en: 'City baths'
-      },
-      place: 'Gliwice',
-      year: '2025',
-      kind: 'publiczny',
-      status: 'konkurs',
-      area: '780 m²',
-      team: '',
-      description: {
-        pl: 'Hala z jednym basenem i dwoma rzędami kolumn. Światło wpada przez szczelinę w dachu nad środkiem wody. Od strony ogrodu zamiast ściany jest podcień.\n\nProjekt przykładowy. Zastąpią go prawdziwe prace.',
-        en: 'A hall with one pool and two rows of columns. Daylight comes through a slot in the roof above the middle of the water. On the garden side a colonnade replaces the wall.\n\nSample project, to be replaced by real work.'
-      },
-      images: [
-        {
-          id: 'laznia-wnetrze',
-          src: '/przyklad/laznia-wnetrze.webp',
-          width: 1800,
-          height: 1200,
-          color: '#2f7277',
-          alt: {
-            pl: 'Wnętrze z basenem i świetlikiem w dachu',
-            en: 'Interior with the pool and a skylight'
-          },
-          drawing: false
-        },
-        {
-          id: 'laznia-widok',
-          src: '/przyklad/laznia-widok.webp',
-          width: 1800,
-          height: 1200,
-          color: '#3d4749',
-          alt: {
-            pl: 'Biała bryła z podcieniem na kolumnach',
-            en: 'White volume with a colonnade'
-          },
-          drawing: false
-        },
-        {
-          id: 'laznia-przekroj',
-          src: '/przyklad/laznia-przekroj.webp',
-          width: 2400,
-          height: 1000,
-          color: '#1c6d7b',
-          alt: {
-            pl: 'Przekrój podłużny przez halę basenową',
-            en: 'Long section through the pool hall'
-          },
-          drawing: true
-        }
-      ],
-      coverId: 'laznia-wnetrze',
-      color: '#1f6b78',
-      visible: true,
-      featured: true,
-      updatedAt: ''
-    },
-    {
-      id: 'przyklad-kladka',
-      slug: 'kladka-nad-kanalem',
-      title: {
-        pl: 'Kładka nad kanałem',
-        en: 'Canal footbridge'
-      },
-      place: 'Gliwice',
-      year: '2025',
-      kind: 'krajobraz',
-      status: 'studia',
-      area: '26 m',
-      team: '',
-      description: {
-        pl: 'Kładka dla pieszych z dwudziestu siedmiu drewnianych ram. Ramy są najwyższe pośrodku, a pomost i poręcz trzymają jedną linię.\n\nProjekt przykładowy. Zastąpią go prawdziwe prace.',
-        en: 'A footbridge made of twenty-seven timber frames. The frames are tallest in the middle, while the deck and handrail stay level.\n\nSample project, to be replaced by real work.'
-      },
-      images: [
-        {
-          id: 'kladka-wnetrze',
-          src: '/przyklad/kladka-wnetrze.webp',
-          width: 1800,
-          height: 1200,
-          color: '#875f27',
-          alt: {
-            pl: 'Wnętrze kładki, perspektywa drewnianych ram',
-            en: 'Inside the bridge, a perspective of timber frames'
-          },
-          drawing: false
-        },
-        {
-          id: 'kladka-widok',
-          src: '/przyklad/kladka-widok.webp',
-          width: 1800,
-          height: 1200,
-          color: '#756244',
-          alt: {
-            pl: 'Kładka nad wodą, widok z brzegu',
-            en: 'The bridge over water, seen from the bank'
-          },
-          drawing: false
-        },
-        {
-          id: 'kladka-przekroj',
-          src: '/przyklad/kladka-przekroj.webp',
-          width: 2400,
-          height: 889,
-          color: '#846125',
-          alt: {
-            pl: 'Przekrój podłużny kładki i brzegów',
-            en: 'Long section through the bridge and banks'
-          },
-          drawing: true
-        }
-      ],
-      coverId: 'kladka-wnetrze',
-      color: '#8a5f14',
-      visible: true,
-      featured: true,
-      updatedAt: ''
-    },
-    {
-      id: 'przyklad-stodola',
-      slug: 'dom-w-stodole',
-      title: {
-        pl: 'Dom w stodole',
-        en: 'Barn house'
-      },
-      place: 'Rudy',
-      year: '2024',
+      place: '',
+      year: '',
       kind: 'dom',
       status: 'koncepcja',
-      area: '164 m²',
+      area: '',
       team: '',
       description: {
-        pl: 'Dom ma dwie części pod dwuspadowym dachem, a między nimi dziedziniec z drzewem. W większej się mieszka, w mniejszej jest pracownia.\n\nProjekt przykładowy. Zastąpią go prawdziwe prace.',
-        en: 'The house has two parts under a pitched roof, with a courtyard and a tree between them. The larger part is for living and the smaller one is a studio.\n\nSample project, to be replaced by real work.'
+        pl: 'Długi, niski dom schowany za trawami. Ściana od ulicy jest prawie zamknięta, a jedyne duże otwarcie prowadzi po schodach do środka.',
+        en: 'A long, low house behind tall grass. The street wall is almost closed, and the one large opening leads up the stairs and inside.',
       },
       images: [
         {
-          id: 'stodola-widok',
-          src: '/przyklad/stodola-widok.webp',
-          width: 1800,
-          height: 1200,
-          color: '#706740',
+          id: 'zdjecie-laka',
+          src: '/przyklad/laka.webp',
+          width: 2200,
+          height: 1466,
+          color: '#525350',
           alt: {
-            pl: 'Zielona stodoła z tarasem',
-            en: 'Green barn with a terrace'
+            pl: 'Dom o zmierzchu, światło w wejściu ze schodami',
+            en: 'The house at dusk with light in the stair entrance',
           },
-          drawing: false
+          drawing: false,
+          opening: [
+            [0.391, 0.397],
+            [0.461, 0.397],
+            [0.461, 0.546],
+            [0.391, 0.546],
+          ],
         },
         {
-          id: 'stodola-rzut',
-          src: '/przyklad/stodola-rzut.webp',
-          width: 2400,
-          height: 1200,
-          color: '#6e6742',
+          id: 'zdjecie-laka-wejscie',
+          src: '/przyklad/laka-wejscie.webp',
+          width: 792,
+          height: 527,
+          color: '#4f514d',
+          alt: {
+            pl: 'Wejście ze schodami z bliska',
+            en: 'The stair entrance up close',
+          },
+          drawing: false,
+          opening: null,
+        },
+        {
+          id: 'zdjecie-laka-sciezka',
+          src: '/przyklad/laka-sciezka.webp',
+          width: 1364,
+          height: 703,
+          color: '#202118',
+          alt: {
+            pl: 'Ścieżka przez trawy z niskim oświetleniem',
+            en: 'Path through the grass with low lights',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-laka-rzut',
+          src: '/przyklad/rysunek-laka-rzut.webp',
+          width: 1500,
+          height: 550,
+          color: '#55524c',
           alt: {
             pl: 'Rzut parteru',
-            en: 'Ground floor plan'
+            en: 'Ground floor plan',
           },
-          drawing: true
+          drawing: true,
+          opening: null,
         },
-        {
-          id: 'stodola-dziedziniec',
-          src: '/przyklad/stodola-dziedziniec.webp',
-          width: 1800,
-          height: 1200,
-          color: '#75683b',
-          alt: {
-            pl: 'Drzewo na dziedzińcu między dwiema częściami domu',
-            en: 'Tree in the courtyard between the two parts of the house'
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-laka-1',
+              src: '/przyklad/rysunek-laka-1.webp',
+              width: 1500,
+              height: 295,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-laka',
+            facade: [
+              [0.125, 0.362],
+              [0.862, 0.362],
+              [0.862, 0.58],
+              [0.125, 0.58],
+            ],
           },
-          drawing: false
-        },
-        {
-          id: 'stodola-przekroj',
-          src: '/przyklad/stodola-przekroj.webp',
-          width: 2400,
-          height: 1143,
-          color: '#79633c',
-          alt: {
-            pl: 'Przekrój podłużny',
-            en: 'Long section'
+          {
+            drawing: {
+              id: 'rysunek-laka-2',
+              src: '/przyklad/rysunek-laka-2.webp',
+              width: 1500,
+              height: 805,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
           },
-          drawing: true
-        }
-      ],
-      coverId: 'stodola-widok',
-      color: '#3f5a46',
+          {
+            drawing: {
+              id: 'rysunek-laka-3',
+              src: '/przyklad/rysunek-laka-3.webp',
+              width: 1500,
+              height: 295,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-laka-4',
+              src: '/przyklad/rysunek-laka-4.webp',
+              width: 1500,
+              height: 805,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-laka',
+      color: '#5a4a35',
       visible: true,
       featured: true,
-      updatedAt: ''
+      updatedAt: '',
     },
     {
-      id: 'przyklad-skarpa',
-      slug: 'dom-na-skarpie',
+      id: 'przyklad-dom-z-drewna',
+      slug: 'dom-z-drewna',
       title: {
-        pl: 'Dom na skarpie',
-        en: 'House on a slope'
+        pl: 'Dom z drewna',
+        en: 'Timber house',
       },
-      place: 'Wisła',
-      year: '2025',
+      place: '',
+      year: '',
+      kind: 'wnetrze',
+      status: 'koncepcja',
+      area: '',
+      team: '',
+      description: {
+        pl: 'Salon w narożniku domu. Drewniany sufit przechodzi na zewnątrz i przykrywa taras, a okna sięgają podłogi.',
+        en: 'A living room in the corner of the house. The timber ceiling carries on outside to shelter the terrace, and the windows reach the floor.',
+      },
+      images: [
+        {
+          id: 'zdjecie-drewno',
+          src: '/przyklad/drewno.webp',
+          width: 2200,
+          height: 1467,
+          color: '#615b4b',
+          alt: {
+            pl: 'Salon z fotelem bujanym i widokiem na las',
+            en: 'Living room with a rocking chair and forest view',
+          },
+          drawing: false,
+          opening: [
+            [0.55, 0.215],
+            [0.7, 0.095],
+            [0.7, 0.84],
+            [0.55, 0.715],
+          ],
+        },
+        {
+          id: 'zdjecie-spirala',
+          src: '/przyklad/spirala.webp',
+          width: 2200,
+          height: 1811,
+          color: '#77422b',
+          alt: {
+            pl: 'Drewniane schody spiralne widziane z góry',
+            en: 'Timber spiral stair seen from above',
+          },
+          drawing: false,
+          opening: null,
+        },
+        {
+          id: 'zdjecie-drewno-fotel',
+          src: '/przyklad/drewno-fotel.webp',
+          width: 880,
+          height: 806,
+          color: '#676254',
+          alt: {
+            pl: 'Fotel przy przeszklonym narożniku',
+            en: 'Chair by the glazed corner',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-drewno-rzut',
+          src: '/przyklad/rysunek-drewno-rzut.webp',
+          width: 1135,
+          height: 1500,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-drewno-1',
+              src: '/przyklad/rysunek-drewno-1.webp',
+              width: 1500,
+              height: 938,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-drewno',
+            facade: [
+              [0.01, 0.09],
+              [0.525, 0.15],
+              [0.525, 0.735],
+              [0.01, 0.755],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-drewno-2',
+              src: '/przyklad/rysunek-drewno-2.webp',
+              width: 1500,
+              height: 709,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-drewno-3',
+              src: '/przyklad/rysunek-drewno-3.webp',
+              width: 1500,
+              height: 938,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-drewno-4',
+              src: '/przyklad/rysunek-drewno-4.webp',
+              width: 1500,
+              height: 709,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-drewno',
+      color: '#6a3a24',
+      visible: true,
+      featured: true,
+      updatedAt: '',
+    },
+    {
+      id: 'przyklad-dom-w-lesie',
+      slug: 'dom-w-lesie',
+      title: {
+        pl: 'Dom w lesie',
+        en: 'House in the forest',
+      },
+      place: '',
+      year: '',
       kind: 'dom',
       status: 'koncepcja',
-      area: '210 m²',
+      area: '',
       team: '',
       description: {
-        pl: 'Trzy kondygnacje przesunięte względem siebie na zboczu. Dach niższej jest tarasem wyższej, więc z każdego piętra wychodzi się na zewnątrz.\n\nProjekt przykładowy. Zastąpią go prawdziwe prace.',
-        en: 'Three storeys shifted against each other on a slope. The roof of each one is a terrace for the one above, so every floor has a way outside.\n\nSample project, to be replaced by real work.'
+        pl: 'Biała rama nad koronami drzew. Cała ściana od doliny jest ze szkła, a garaż i zaplecze są schowane w zboczu.',
+        en: 'A white frame above the treetops. The whole valley side is glass, while the garage and service rooms sit in the slope.',
       },
       images: [
         {
-          id: 'skarpa-widok',
-          src: '/przyklad/skarpa-widok.webp',
-          width: 1800,
-          height: 1200,
-          color: '#3d4749',
+          id: 'zdjecie-las',
+          src: '/przyklad/las.webp',
+          width: 2200,
+          height: 1467,
+          color: '#45543b',
           alt: {
-            pl: 'Trzy przesunięte bryły na zboczu',
-            en: 'Three shifted volumes on a slope'
+            pl: 'Biały dom ze szklaną ścianą na zalesionym zboczu',
+            en: 'White house with a glass wall on a wooded slope',
           },
-          drawing: false
+          drawing: false,
+          opening: [
+            [0.473, 0.27],
+            [0.866, 0.308],
+            [0.86, 0.418],
+            [0.473, 0.39],
+          ],
         },
         {
-          id: 'skarpa-przekroj',
-          src: '/przyklad/skarpa-przekroj.webp',
-          width: 2160,
-          height: 1200,
-          color: '#8a2b51',
+          id: 'zdjecie-las-rama',
+          src: '/przyklad/las-rama.webp',
+          width: 1452,
+          height: 528,
+          color: '#5d6b59',
           alt: {
-            pl: 'Przekrój poprzeczny przez dom i zbocze',
-            en: 'Cross section through the house and slope'
+            pl: 'Szklana ściana w białej ramie',
+            en: 'Glass wall in a white frame',
           },
-          drawing: true
+          drawing: false,
+          opening: null,
         },
         {
-          id: 'skarpa-front',
-          src: '/przyklad/skarpa-front.webp',
-          width: 1800,
-          height: 1200,
-          color: '#3d4749',
+          id: 'zdjecie-korytarz',
+          src: '/przyklad/korytarz.webp',
+          width: 2200,
+          height: 1467,
+          color: '#7a7867',
           alt: {
-            pl: 'Widok domu od frontu',
-            en: 'Front view of the house'
+            pl: 'Jasny korytarz ze smugami światła na posadzce',
+            en: 'Bright corridor with light across the floor',
           },
-          drawing: false
-        }
+          drawing: false,
+          opening: null,
+        },
       ],
-      coverId: 'skarpa-widok',
-      color: '#6e4a58',
+      model: {
+        plan: {
+          id: 'rysunek-las-rzut',
+          src: '/przyklad/rysunek-las-rzut.webp',
+          width: 1500,
+          height: 844,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-las-1',
+              src: '/przyklad/rysunek-las-1.webp',
+              width: 1500,
+              height: 384,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-las',
+            facade: [
+              [0.465, 0.245],
+              [0.875, 0.293],
+              [0.88, 0.438],
+              [0.46, 0.39],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-las-2',
+              src: '/przyklad/rysunek-las-2.webp',
+              width: 1500,
+              height: 683,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-las-3',
+              src: '/przyklad/rysunek-las-3.webp',
+              width: 1500,
+              height: 384,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-las-4',
+              src: '/przyklad/rysunek-las-4.webp',
+              width: 1500,
+              height: 683,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-las',
+      color: '#2f4a2a',
       visible: true,
       featured: true,
-      updatedAt: ''
+      updatedAt: '',
     },
     {
-      id: 'przyklad-pawilon',
-      slug: 'pawilon-w-parku',
+      id: 'przyklad-hala-nad-parkiem',
+      slug: 'hala-nad-parkiem',
       title: {
-        pl: 'Pawilon w parku',
-        en: 'Park pavilion'
+        pl: 'Hala nad parkiem',
+        en: 'Hall above the park',
       },
-      place: 'Chorzów',
-      year: '2024',
-      kind: 'krajobraz',
-      status: 'konkurs',
-      area: '170 m²',
+      place: '',
+      year: '',
+      kind: 'publiczny',
+      status: 'koncepcja',
+      area: '',
       team: '',
       description: {
-        pl: 'Okrągły pawilon z pionowych niebieskich płyt wokół fontanny. Między płytami można wejść do środka z kilku stron.\n\nProjekt przykładowy. Zastąpią go prawdziwe prace.',
-        en: 'A round pavilion of vertical blue fins around a fountain. Visitors can walk in between the fins from several sides.\n\nSample project, to be replaced by real work.'
+        pl: 'Hala bez słupów od strony parku. Okna mają wysokość całego wnętrza, więc drzewa są tłem dla każdego wydarzenia.',
+        en: 'A hall with no columns on the park side. The windows are as tall as the room, so the trees are the backdrop for every event.',
       },
       images: [
         {
-          id: 'pawilon-widok',
-          src: '/przyklad/pawilon-widok.webp',
-          width: 1800,
-          height: 1200,
-          color: '#4b5faa',
+          id: 'zdjecie-sala',
+          src: '/przyklad/sala.webp',
+          width: 2200,
+          height: 1469,
+          color: '#6b6d63',
           alt: {
-            pl: 'Niebieski krąg z pionowych płyt',
-            en: 'Blue ring of vertical fins'
+            pl: 'Pusta hala z oknami na park',
+            en: 'Empty hall with windows onto the park',
           },
-          drawing: false
+          drawing: false,
+          opening: [
+            [0.325, 0.355],
+            [0.995, 0.29],
+            [0.995, 0.845],
+            [0.325, 0.842],
+          ],
         },
         {
-          id: 'pawilon-wnetrze',
-          src: '/przyklad/pawilon-wnetrze.webp',
-          width: 1800,
-          height: 1200,
-          color: '#5265a9',
+          id: 'zdjecie-sala-okna',
+          src: '/przyklad/sala-okna.webp',
+          width: 1495,
+          height: 969,
+          color: '#9b9d8e',
           alt: {
-            pl: 'Środek pawilonu z okrągłą fontanną',
-            en: 'Inside the pavilion with a round fountain'
+            pl: 'Ławki pod oknami',
+            en: 'Benches under the windows',
           },
-          drawing: false
+          drawing: false,
+          opening: null,
         },
-        {
-          id: 'pawilon-rzut',
-          src: '/przyklad/pawilon-rzut.webp',
-          width: 1500,
-          height: 1200,
-          color: '#5363a4',
-          alt: {
-            pl: 'Rzut pawilonu',
-            en: 'Pavilion plan'
-          },
-          drawing: true
-        }
       ],
-      coverId: 'pawilon-widok',
-      color: '#3c4f94',
+      model: {
+        plan: {
+          id: 'rysunek-sala-rzut',
+          src: '/przyklad/rysunek-sala-rzut.webp',
+          width: 1500,
+          height: 1050,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-sala-1',
+              src: '/przyklad/rysunek-sala-1.webp',
+              width: 1500,
+              height: 645,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-sala',
+            facade: [
+              [0.323, 0.35],
+              [0.995, 0.28],
+              [0.995, 0.84],
+              [0.323, 0.835],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-sala-2',
+              src: '/przyklad/rysunek-sala-2.webp',
+              width: 1500,
+              height: 921,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-sala-3',
+              src: '/przyklad/rysunek-sala-3.webp',
+              width: 1500,
+              height: 645,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-sala-4',
+              src: '/przyklad/rysunek-sala-4.webp',
+              width: 1500,
+              height: 921,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-sala',
+      color: '#33443a',
       visible: true,
       featured: true,
-      updatedAt: ''
-    }
-  ]
+      updatedAt: '',
+    },
+    {
+      id: 'przyklad-bialy-taras',
+      slug: 'bialy-taras',
+      title: {
+        pl: 'Biały taras',
+        en: 'White terrace',
+      },
+      place: '',
+      year: '',
+      kind: 'publiczny',
+      status: 'koncepcja',
+      area: '',
+      team: '',
+      description: {
+        pl: 'Biała ściana, ciemne stopnie i jedne drzwi. Taras jest pusty, żeby było widać, jak przesuwa się po nim cień.',
+        en: 'A white wall, dark steps and a single door. The terrace is left empty so you can watch the shadow move across it.',
+      },
+      images: [
+        {
+          id: 'zdjecie-taras',
+          src: '/przyklad/taras.webp',
+          width: 2200,
+          height: 1436,
+          color: '#586978',
+          alt: {
+            pl: 'Biały budynek z ciemnym wejściem na tle nieba',
+            en: 'White building with a dark entrance against the sky',
+          },
+          drawing: false,
+          opening: [
+            [0.2, 0.17],
+            [0.312, 0.29],
+            [0.312, 0.565],
+            [0.2, 0.572],
+          ],
+        },
+        {
+          id: 'zdjecie-schody',
+          src: '/przyklad/schody.webp',
+          width: 2200,
+          height: 1467,
+          color: '#bea896',
+          alt: {
+            pl: 'Kamienne schody między dwiema ścianami',
+            en: 'Stone steps between two walls',
+          },
+          drawing: false,
+          opening: null,
+        },
+        {
+          id: 'zdjecie-taras-stopnie',
+          src: '/przyklad/taras-stopnie.webp',
+          width: 924,
+          height: 890,
+          color: '#91979e',
+          alt: {
+            pl: 'Wejście i cień na białej ścianie',
+            en: 'The entrance and a shadow on the white wall',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-taras-rzut',
+          src: '/przyklad/rysunek-taras-rzut.webp',
+          width: 1500,
+          height: 1286,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-taras-1',
+              src: '/przyklad/rysunek-taras-1.webp',
+              width: 1500,
+              height: 943,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-taras',
+            facade: [
+              [0, 0],
+              [1, 0],
+              [1, 0.96],
+              [0, 0.96],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-taras-2',
+              src: '/przyklad/rysunek-taras-2.webp',
+              width: 1500,
+              height: 1100,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-taras-3',
+              src: '/przyklad/rysunek-taras-3.webp',
+              width: 1500,
+              height: 943,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-taras-4',
+              src: '/przyklad/rysunek-taras-4.webp',
+              width: 1500,
+              height: 1100,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-taras',
+      color: '#1f4f86',
+      visible: true,
+      featured: true,
+      updatedAt: '',
+    },
+    {
+      id: 'przyklad-pawilon-z-betonu',
+      slug: 'pawilon-z-betonu',
+      title: {
+        pl: 'Pawilon z betonu',
+        en: 'Concrete pavilion',
+      },
+      place: '',
+      year: '',
+      kind: 'publiczny',
+      status: 'koncepcja',
+      area: '',
+      team: '',
+      description: {
+        pl: 'Szklana fasada jest po jednej stronie, więc słońce rysuje na posadzce cienie szprosów. Beton jest surowy, a ławki są jedynym drewnem we wnętrzu.',
+        en: 'The glass facade is on one side, so the sun draws the shadows of its frames on the floor. The concrete is bare and the benches are the only timber inside.',
+      },
+      images: [
+        {
+          id: 'zdjecie-cienie',
+          src: '/przyklad/cienie.webp',
+          width: 2200,
+          height: 1466,
+          color: '#696f6a',
+          alt: {
+            pl: 'Betonowe wnętrze z pasami światła na posadzce',
+            en: 'Concrete interior with stripes of light on the floor',
+          },
+          drawing: false,
+          opening: [
+            [0.555, 0.098],
+            [0.646, 0.098],
+            [0.646, 0.52],
+            [0.555, 0.52],
+          ],
+        },
+        {
+          id: 'zdjecie-dziedziniec',
+          src: '/przyklad/dziedziniec.webp',
+          width: 2200,
+          height: 1781,
+          color: '#5f605b',
+          alt: {
+            pl: 'Betonowy dziedziniec na kilku poziomach',
+            en: 'Concrete courtyard on several levels',
+          },
+          drawing: false,
+          opening: null,
+        },
+        {
+          id: 'zdjecie-rampa',
+          src: '/przyklad/rampa.webp',
+          width: 2200,
+          height: 1650,
+          color: '#636868',
+          alt: {
+            pl: 'Rampa wzdłuż zakrzywionej ściany',
+            en: 'Ramp along a curved wall',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-cienie-rzut',
+          src: '/przyklad/rysunek-cienie-rzut.webp',
+          width: 1125,
+          height: 1500,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-cienie-1',
+              src: '/przyklad/rysunek-cienie-1.webp',
+              width: 1500,
+              height: 813,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-cienie',
+            facade: [
+              [0, 0],
+              [0.645, 0],
+              [0.645, 0.53],
+              [0, 0.53],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-cienie-2',
+              src: '/przyklad/rysunek-cienie-2.webp',
+              width: 1500,
+              height: 609,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-cienie-3',
+              src: '/przyklad/rysunek-cienie-3.webp',
+              width: 1500,
+              height: 813,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-cienie-4',
+              src: '/przyklad/rysunek-cienie-4.webp',
+              width: 1500,
+              height: 609,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-cienie',
+      color: '#3a4446',
+      visible: true,
+      featured: true,
+      updatedAt: '',
+    },
+    {
+      id: 'przyklad-dom-z-okiennicami',
+      slug: 'dom-z-okiennicami',
+      title: {
+        pl: 'Dom z okiennicami',
+        en: 'House with shutters',
+      },
+      place: '',
+      year: '',
+      kind: 'dom',
+      status: 'koncepcja',
+      area: '',
+      team: '',
+      description: {
+        pl: 'Piętro jest betonową ramą wypełnioną drewnianymi okiennicami. Można je złożyć, otworzyć na ulicę albo zamknąć całkiem.',
+        en: 'The upper floor is a concrete frame filled with timber shutters. They fold away, open to the street or close completely.',
+      },
+      images: [
+        {
+          id: 'zdjecie-ulica',
+          src: '/przyklad/ulica.webp',
+          width: 2200,
+          height: 1650,
+          color: '#7b6e65',
+          alt: {
+            pl: 'Dom od ulicy z drewnianymi okiennicami na piętrze',
+            en: 'House from the street with timber shutters upstairs',
+          },
+          drawing: false,
+          opening: [
+            [0.5, 0.25],
+            [0.553, 0.25],
+            [0.553, 0.447],
+            [0.5, 0.447],
+          ],
+        },
+        {
+          id: 'zdjecie-ulica-okiennice',
+          src: '/przyklad/ulica-okiennice.webp',
+          width: 1100,
+          height: 528,
+          color: '#847164',
+          alt: {
+            pl: 'Złożone okiennice na piętrze',
+            en: 'Folded shutters on the upper floor',
+          },
+          drawing: false,
+          opening: null,
+        },
+        {
+          id: 'zdjecie-ulica-ogrodzenie',
+          src: '/przyklad/ulica-ogrodzenie.webp',
+          width: 1452,
+          height: 594,
+          color: '#70655e',
+          alt: {
+            pl: 'Wejście i ogrodzenie od ulicy',
+            en: 'Entrance and fence on the street',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-ulica-rzut',
+          src: '/przyklad/rysunek-ulica-rzut.webp',
+          width: 1500,
+          height: 1250,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-ulica-1',
+              src: '/przyklad/rysunek-ulica-1.webp',
+              width: 1500,
+              height: 1063,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-ulica',
+            facade: [
+              [0.225, 0.215],
+              [0.8, 0.215],
+              [0.8, 0.755],
+              [0.225, 0.755],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-ulica-2',
+              src: '/przyklad/rysunek-ulica-2.webp',
+              width: 1500,
+              height: 1275,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-ulica-3',
+              src: '/przyklad/rysunek-ulica-3.webp',
+              width: 1500,
+              height: 1063,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-ulica-4',
+              src: '/przyklad/rysunek-ulica-4.webp',
+              width: 1500,
+              height: 1275,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-ulica',
+      color: '#6b4a2c',
+      visible: true,
+      featured: true,
+      updatedAt: '',
+    },
+    {
+      id: 'przyklad-muzeum-przy-placu',
+      slug: 'muzeum-przy-placu',
+      title: {
+        pl: 'Muzeum przy placu',
+        en: 'Museum on the square',
+      },
+      place: '',
+      year: '',
+      kind: 'publiczny',
+      status: 'koncepcja',
+      area: '',
+      team: '',
+      description: {
+        pl: 'Budynek unosi się nad placem i robi pod sobą przejście. Z ulicy widać przez nie starą kamienicę po drugiej stronie.',
+        en: 'The building lifts off the square and leaves a passage underneath. From the street it frames the old house on the other side.',
+      },
+      images: [
+        {
+          id: 'zdjecie-muzeum',
+          src: '/przyklad/muzeum.webp',
+          width: 2200,
+          height: 1872,
+          color: '#4f524e',
+          alt: {
+            pl: 'Przejście pod betonową bryłą z widokiem na kamienicę',
+            en: 'Passage under a concrete volume with a view of an old house',
+          },
+          drawing: false,
+          opening: [
+            [0.37, 0.69],
+            [0.475, 0.675],
+            [0.565, 0.845],
+            [0.135, 0.85],
+          ],
+        },
+        {
+          id: 'zdjecie-muzeum-przejscie',
+          src: '/przyklad/muzeum-przejscie.webp',
+          width: 1584,
+          height: 636,
+          color: '#5b4d40',
+          alt: {
+            pl: 'Plac widziany przez przejście',
+            en: 'The square seen through the passage',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-muzeum-rzut',
+          src: '/przyklad/rysunek-muzeum-rzut.webp',
+          width: 955,
+          height: 1500,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-muzeum-1',
+              src: '/przyklad/rysunek-muzeum-1.webp',
+              width: 1500,
+              height: 1500,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-muzeum',
+            facade: [
+              [0, 0],
+              [0.7, 0],
+              [0.7, 0.9],
+              [0, 0.9],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-muzeum-2',
+              src: '/przyklad/rysunek-muzeum-2.webp',
+              width: 1500,
+              height: 955,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-muzeum-3',
+              src: '/przyklad/rysunek-muzeum-3.webp',
+              width: 1500,
+              height: 1500,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-muzeum-4',
+              src: '/przyklad/rysunek-muzeum-4.webp',
+              width: 1500,
+              height: 955,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-muzeum',
+      color: '#6a4a26',
+      visible: true,
+      featured: true,
+      updatedAt: '',
+    },
+    {
+      id: 'przyklad-dom-w-kwiatach',
+      slug: 'dom-w-kwiatach',
+      title: {
+        pl: 'Dom w kwiatach',
+        en: 'House in the flowers',
+      },
+      place: '',
+      year: '',
+      kind: 'dom',
+      status: 'koncepcja',
+      area: '',
+      team: '',
+      description: {
+        pl: 'Różowy tynk i kamienny cokół z miejscowego łupku. Dom stoi na zboczu, dlatego każda bryła zaczyna się na innej wysokości.',
+        en: 'Pink render on a base of slate. The house stands on a slope, so each volume starts at a different height.',
+      },
+      images: [
+        {
+          id: 'zdjecie-kwiaty',
+          src: '/przyklad/kwiaty.webp',
+          width: 2200,
+          height: 1468,
+          color: '#52564c',
+          alt: {
+            pl: 'Różowy dom na zboczu wśród kwiatów',
+            en: 'Pink house on a slope among flowers',
+          },
+          drawing: false,
+          opening: [
+            [0.707, 0.492],
+            [0.847, 0.487],
+            [0.847, 0.628],
+            [0.707, 0.631],
+          ],
+        },
+        {
+          id: 'zdjecie-kwiaty-okno',
+          src: '/przyklad/kwiaty-okno.webp',
+          width: 968,
+          height: 734,
+          color: '#6f6866',
+          alt: {
+            pl: 'Narożne okno nad kamiennym cokołem',
+            en: 'Corner window above the stone base',
+          },
+          drawing: false,
+          opening: null,
+        },
+      ],
+      model: {
+        plan: {
+          id: 'rysunek-kwiaty-rzut',
+          src: '/przyklad/rysunek-kwiaty-rzut.webp',
+          width: 1250,
+          height: 1500,
+          color: '#55524c',
+          alt: {
+            pl: 'Rzut parteru',
+            en: 'Ground floor plan',
+          },
+          drawing: true,
+          opening: null,
+        },
+        sides: [
+          {
+            drawing: {
+              id: 'rysunek-kwiaty-1',
+              src: '/przyklad/rysunek-kwiaty-1.webp',
+              width: 1500,
+              height: 1320,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja frontowa',
+                en: 'Front elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: 'zdjecie-kwiaty',
+            facade: [
+              [0.458, 0.2],
+              [0.875, 0.2],
+              [0.875, 0.795],
+              [0.458, 0.795],
+            ],
+          },
+          {
+            drawing: {
+              id: 'rysunek-kwiaty-2',
+              src: '/przyklad/rysunek-kwiaty-2.webp',
+              width: 1500,
+              height: 1100,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja prawa',
+                en: 'Right elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-kwiaty-3',
+              src: '/przyklad/rysunek-kwiaty-3.webp',
+              width: 1500,
+              height: 1320,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja tylna',
+                en: 'Rear elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+          {
+            drawing: {
+              id: 'rysunek-kwiaty-4',
+              src: '/przyklad/rysunek-kwiaty-4.webp',
+              width: 1500,
+              height: 1100,
+              color: '#55524c',
+              alt: {
+                pl: 'Elewacja lewa',
+                en: 'Left elevation',
+              },
+              drawing: true,
+              opening: null,
+            },
+            photoId: '',
+            facade: null,
+          },
+        ],
+      },
+      coverId: 'zdjecie-kwiaty',
+      color: '#7a4238',
+      visible: true,
+      featured: false,
+      updatedAt: '',
+    },
+  ],
 };

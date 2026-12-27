@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { del, get, list, put } from '@vercel/blob';
+import { withCurrentDefaults } from './defaults';
 import { contentSchema, type Content } from './schema';
 import { seedContent } from './seed';
 
@@ -116,7 +117,7 @@ export async function readContent(): Promise<Content> {
 export async function readVersion(id: string): Promise<Content | null> {
   if (!VERSION_ID.test(id)) return null;
   const body = await storage().readVersion(id);
-  return body ? contentSchema.parse(JSON.parse(body)) : null;
+  return body ? withCurrentDefaults(contentSchema.parse(JSON.parse(body))) : null;
 }
 
 export async function listVersions(): Promise<VersionInfo[]> {

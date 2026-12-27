@@ -3,6 +3,7 @@ import { contrastWithWhite, NEUTRAL_COLOR, pocheColor, readableColor } from '@/l
 import { isPublic } from '@/lib/content/project';
 import { contentSchema, imageSchema, projectSchema, siteSchema } from '@/lib/content/schema';
 import { seedContent } from '@/lib/content/seed';
+import { focusOf, isPassable, type Opening } from '@/lib/opening';
 import { arrangeRows } from '@/lib/rows';
 import { slugify, uniqueSlug } from '@/lib/slug';
 
@@ -32,6 +33,26 @@ describe('układ galerii', () => {
   it('nie gubi zdjęć ani kolejności', () => {
     const images = [photo, photo, plan, photo, photo, photo].map((image, id) => ({ ...image, id }));
     expect(arrangeRows(images).flat().map(({ id }) => id)).toEqual([0, 1, 2, 3, 4, 5]);
+  });
+});
+
+describe('okno na zdjęciu', () => {
+  const door: Opening = [[0.4, 0.2], [0.6, 0.3], [0.6, 0.8], [0.4, 0.9]];
+  it('celuje w środek prostokąta, który mieści się w skosie', () => {
+    expect(focusOf(door).x).toBeCloseTo(0.5);
+    expect(focusOf(door).y).toBeCloseTo(0.55);
+  });
+  it('odrzuca punkt i odwrócone rogi', () => {
+    const [leftTop, rightTop, rightBottom, leftBottom] = door;
+    expect(isPassable(door)).toBe(true);
+    expect(isPassable([leftTop, leftTop, leftTop, leftTop])).toBe(false);
+    expect(isPassable([rightTop, leftTop, leftBottom, rightBottom])).toBe(false);
+    expect(imageSchema.safeParse({ ...sample.images[0], opening: [leftTop, leftTop, leftTop, leftTop] }).success).toBe(false);
+  });
+  it('starsze zapisy bez okna nadal się wczytują', () => {
+    const { opening, ...older } = sample.images[0];
+    expect(opening).not.toBeNull();
+    expect(imageSchema.parse(older).opening).toBeNull();
   });
 });
 

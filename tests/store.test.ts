@@ -20,6 +20,33 @@ describe('magazyn treści', () => {
     expect((await readContent()).note).toBe('zapis 31');
     expect(await listVersions()).toHaveLength(30);
   });
+  it('podmienia przykłady ze starej wersji, a własne projekty zostawia', async () => {
+    const [first] = seedContent.projects;
+    const own = { ...first, id: 'wlasny', slug: 'wlasny' };
+    await writeContent({ ...seedContent, projects: [own, { ...first, id: 'przyklad-stary', slug: 'stary' }] });
+    const ids = (await readContent()).projects.map(({ id }) => id);
+    expect(ids).toEqual(['wlasny', ...seedContent.projects.map(({ id }) => id)]);
+    await writeContent({ ...seedContent, projects: [own, first] });
+    expect((await readContent()).projects).toHaveLength(2);
+  });
+  it('zostawia dawny przykład, który ma już własne zdjęcie', async () => {
+    const [first] = seedContent.projects;
+    const own = { ...first.images[0], id: 'wlasne-zdjecie', src: '/media/wlasne.webp' };
+    const former = { ...first.images[0], src: '/przyklad/dawne.webp' };
+    const reworked = { ...first, id: 'przyklad-stary', slug: 'stary', images: [former, own] };
+    await writeContent({ ...seedContent, projects: [reworked, { ...first, id: 'przyklad-inny', slug: 'inny' }] });
+    const { projects } = await readContent();
+    expect(projects.map(({ id }) => id)).toEqual(['przyklad-stary', ...seedContent.projects.map(({ id }) => id)]);
+    expect(projects[0].images).toEqual([own]);
+  });
+
+  it('podmienia dawne teksty domyślne, a własnych nie rusza', async () => {
+    const site = { ...seedContent.site, email: 'kontakt@example.com', lead: { pl: 'Moje własne zdanie.', en: '' } };
+    await writeContent({ ...seedContent, site });
+    expect((await readContent()).site).toMatchObject({ email: seedContent.site.email, lead: site.lead });
+    await writeContent({ ...seedContent, site: { ...site, email: 'inny@adres.pl' } });
+    expect((await readContent()).site.email).toBe('inny@adres.pl');
+  });
   it('nie czyta plików spoza historii', async () => {
     expect(await readVersion('../../package.json')).toBeNull();
   });
