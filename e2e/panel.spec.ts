@@ -150,6 +150,45 @@ test('rzut z panelu można obracać na stronie', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Z prawej' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('rysunek z PDF wycina się ramką i jest ostry', async ({ page, browser }) => {
+  const maker = await browser.newPage();
+  await maker.setContent(`
+    <style>@page { size: 420mm 297mm; margin: 0 } body { margin: 0 } svg { display: block; width: 420mm; height: 296mm }</style>
+    <svg viewBox="0 0 420 296"><text x="20" y="40">Spis rysunków</text></svg>
+    <svg viewBox="0 0 420 296">
+      <rect x="100" y="80" width="200" height="100" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M100 200H300" stroke="#000" stroke-width="0.2"/><text x="190" y="212">1200</text>
+    </svg>`);
+  const pdf = { name: 'archicad.pdf', mimeType: 'application/pdf', buffer: await maker.pdf({ preferCSSPageSize: true }) };
+  await maker.close();
+
+  await logIn(page);
+  await page.getByRole('link', { name: /Dom żółtej ćmy/ }).click();
+  await page.getByLabel('Zmień rzut').setInputFiles({ ...pdf, buffer: Buffer.from('to nie jest pdf') });
+  const cropper = page.getByRole('dialog', { name: 'Wybierz rysunek z PDF' });
+  await expect(cropper.getByRole('alert')).toHaveText(/Nie da się otworzyć „archicad.pdf”/);
+  await cropper.getByRole('button', { name: 'Anuluj' }).click();
+  await expect(cropper).toBeHidden();
+
+  await page.getByLabel('Zmień rzut').setInputFiles(pdf);
+  await cropper.getByRole('button', { name: 'Następna' }).click();
+  const sheet = cropper.getByRole('img', { name: 'Strona 2 z pliku archicad.pdf' });
+  await sheet.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await sheet.boundingBox())!;
+  await page.mouse.move(x + width * 0.2, y + height * 0.2);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.75, y + height * 0.64, { steps: 5 });
+  await page.mouse.up();
+  const uploaded = page.waitForResponse(/api\/panel\/zdjecia\?rysunek/);
+  await cropper.getByRole('button', { name: 'Dodaj ten rysunek' }).click();
+  const drawn = await (await uploaded).json();
+  await expect(cropper).toBeHidden();
+  expect(drawn.width).toBeGreaterThan(3000);
+  expect(drawn.width / drawn.height).toBeCloseTo(202 / 102, 1);
+  await expect(page.getByRole('button', { name: 'Weź z „archicad.pdf”' }).first()).toBeVisible();
+  await save(page);
+});
+
 test('kolejność, przykłady i dane kontaktowe', async ({ page }) => {
   await logIn(page);
   const titles = page.getByRole('main').getByRole('listitem').locator('strong');

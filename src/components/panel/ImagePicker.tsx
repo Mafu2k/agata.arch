@@ -3,6 +3,8 @@
 import { useId, useState } from 'react';
 import type { ProjectImage } from '@/lib/content/schema';
 import styles from './Panel.module.css';
+import { isPdf } from './pdf';
+import { PdfCropper } from './PdfCropper';
 import { ACCEPTED, uploadImage } from './upload';
 
 type ImagePickerProps = {
@@ -10,20 +12,27 @@ type ImagePickerProps = {
   hint: string;
   multiple?: boolean;
   drawing?: boolean;
+  recentPdf?: File | null;
+  onPdf?: (file: File) => void;
   onAdd: (image: ProjectImage) => void;
   onBusy: (busy: boolean) => void;
 };
 
-export function ImagePicker({ label, hint, multiple, drawing = false, onAdd, onBusy }: ImagePickerProps) {
+export function ImagePicker({ label, hint, multiple, drawing = false, recentPdf, onPdf, onAdd, onBusy }: ImagePickerProps) {
   const inputId = useId();
   const [progress, setProgress] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
   const [isOver, setIsOver] = useState(false);
+  const [pdf, setPdf] = useState<File | null>(null);
 
-  const add = async (list: FileList | null) => {
+  const add = async (list: Iterable<File> | null) => {
     const files = [...(list ?? [])].slice(0, multiple ? undefined : 1);
     if (!files.length || progress) return;
     setErrors([]);
+    if (drawing && isPdf(files[0])) {
+      setPdf(files[0]);
+      return;
+    }
     onBusy(true);
     for (const [index, file] of files.entries()) {
       setProgress(files.length > 1 ? `Dodaję zdjęcie ${index + 1} z ${files.length}` : drawing ? 'Dodaję rysunek' : 'Dodaję zdjęcie');
@@ -60,7 +69,7 @@ export function ImagePicker({ label, hint, multiple, drawing = false, onAdd, onB
         <input
           id={inputId}
           type="file"
-          accept={ACCEPTED}
+          accept={drawing ? `${ACCEPTED},application/pdf` : ACCEPTED}
           multiple={multiple}
           disabled={Boolean(progress)}
           className="visually-hidden"
@@ -70,6 +79,22 @@ export function ImagePicker({ label, hint, multiple, drawing = false, onAdd, onB
           }}
         />
       </label>
+      {recentPdf && !progress && (
+        <button type="button" className={styles.plain} onClick={() => setPdf(recentPdf)}>
+          Weź z „{recentPdf.name}”
+        </button>
+      )}
+      {pdf && (
+        <PdfCropper
+          file={pdf}
+          onCancel={() => setPdf(null)}
+          onPick={(cut) => {
+            setPdf(null);
+            onPdf?.(pdf);
+            void add([cut]);
+          }}
+        />
+      )}
       <div role="alert">
         {errors.map((error) => (
           <p key={error} className={styles.error}>

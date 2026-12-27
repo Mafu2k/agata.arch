@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useState } from 'react';
 import { Turntable } from '@/components/turntable/Turntable';
 import type { Model, ProjectImage } from '@/lib/content/schema';
 import type { Opening } from '@/lib/opening';
@@ -40,6 +41,7 @@ const emptySide = (photo?: ProjectImage): Side => ({
 });
 
 export function ModelEditor({ model, images, cover, title, color, onChange, onBusy }: ModelEditorProps) {
+  const [recentPdf, setRecentPdf] = useState<File | null>(null);
   const photos = images.filter(({ drawing }) => !drawing);
 
   const setPlan = (plan: ProjectImage) =>
@@ -69,7 +71,9 @@ export function ModelEditor({ model, images, cover, title, color, onChange, onBu
       <ImagePicker
         drawing
         label={model ? 'Zmień rzut' : 'Dodaj rzut'}
-        hint="JPG lub PNG, sam budynek bez wymiarów i tabelki. Przód domu ma być na dole rysunku."
+        hint="Najostrzejszy będzie PDF z ArchiCADa. Może być też JPG lub PNG. Przód domu ma być na dole rysunku."
+        recentPdf={recentPdf}
+        onPdf={setRecentPdf}
         onBusy={onBusy}
         onAdd={setPlan}
       />
@@ -87,7 +91,9 @@ export function ModelEditor({ model, images, cover, title, color, onChange, onBu
               <ImagePicker
                 drawing
                 label={side.drawing ? 'Zmień elewację' : 'Dodaj elewację'}
-                hint="Rysunek tej ściany, sam budynek bez wymiarów."
+                hint="PDF z ArchiCADa, JPG lub PNG. Sam budynek bez wymiarów."
+                recentPdf={recentPdf}
+                onPdf={setRecentPdf}
                 onBusy={onBusy}
                 onAdd={(drawing) => setSide(index, { drawing })}
               />

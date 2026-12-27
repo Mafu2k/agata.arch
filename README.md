@@ -29,7 +29,7 @@ Wdrożenia podglądowe nie mają magazynu, więc pokazują projekty przykładowe
 
 - **Projekty**: dodawanie, kolejność, ukrywanie. Zdjęcia można przeciągnąć z folderu, zmniejszają się same i tracą dane o miejscu wykonania.
 - **Przejście przez okno**: na okładce projektu zaznacza się cztery rogi okna albo drzwi. Tam wlatuje kamera na stronie głównej. Bez zaznaczenia zdjęcia przenikają się.
-- **Rzut do obracania**: rzut i cztery elewacje jako JPG albo PNG. Marginesy i tło znikają same, linie robią się jasne. Każdej stronie można przypisać zdjęcie i zaznaczyć na nim rogi ściany, wtedy rysunek zamienia się w to zdjęcie.
+- **Rzut do obracania**: rzut i cztery elewacje jako PDF, JPG albo PNG. Najostrzejszy jest PDF z ArchiCADa: w panelu wybiera się stronę i zaznacza budynek ramką. Marginesy i tło znikają same, linie robią się jasne. Każdej stronie można przypisać zdjęcie i zaznaczyć na nim rogi ściany, wtedy rysunek zamienia się w to zdjęcie.
 - **O mnie i kontakt**: teksty, zdjęcie, e-mail, telefon, profile.
 - **Historia zmian**: 30 ostatnich zapisów, do każdego można wrócić.
 
