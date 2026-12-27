@@ -12,7 +12,6 @@ next-env.d.ts
 .idea
 .vscode
 .DS_Store
-# treść zapisywana lokalnie przez panel
 /.local-data
 
 /test-results

@@ -13,6 +13,17 @@ const photo = async (name: string, background: string, width = 1500, height = 10
     .toBuffer(),
 });
 
+const LINES = '<rect x="200" y="150" width="800" height="400" fill="none" stroke="#000" stroke-width="12"/>';
+
+const drawing = async (name: string) => ({
+  name,
+  mimeType: 'image/png',
+  buffer: await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700">${LINES}</svg>`))
+    .flatten({ background: '#ffffff' })
+    .png()
+    .toBuffer(),
+});
+
 async function logIn(page: Page) {
   await page.goto('/panel');
   await page.getByLabel('Hasło').fill(PASSWORD);
@@ -26,7 +37,7 @@ const save = async (page: Page) => {
 };
 
 test('bez hasła nie da się nic zobaczyć ani wysłać', async ({ page, baseURL }) => {
-  for (const path of ['/panel', '/panel/o-mnie', '/panel/historia', '/panel/projekt/nowy', '/panel/podglad/przyklad-laznia']) {
+  for (const path of ['/panel', '/panel/o-mnie', '/panel/historia', '/panel/projekt/nowy', '/panel/podglad/przyklad-dom-w-lesie']) {
     await page.goto(path);
     await expect(page, path).toHaveURL('/panel/logowanie');
   }
@@ -69,13 +80,27 @@ test('nowy projekt trafia na stronę, można go schować i cofnąć zmianę', as
   await page.getByLabel('Co widać na zdjęciu').first().fill('Front domu');
   await page.getByLabel('Kilka zdań o projekcie').fill('Pierwszy akapit.\n\n<script>alert(1)</script>');
   await page.getByRole('button', { name: 'Ustaw jako okładkę' }).click();
+  await page.getByRole('button', { name: 'Zaznacz okno albo drzwi' }).click();
+  const corner = page.getByRole('button', { name: /^Lewy górny róg okna/ });
+  await corner.press('ArrowLeft');
+  await expect(corner).toHaveAttribute('style', /left: 39\.6%/);
+  await corner.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await corner.boundingBox())!;
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width / 2 - 60, y + height / 2 - 40, { steps: 4 });
+  await page.mouse.up();
+  await expect(corner).not.toHaveAttribute('style', /left: 39\.6%/);
+  const marked = await corner.evaluate((handle) => handle.style.cssText);
+  await page.getByRole('button', { name: 'Odtwórz przejście' }).click();
   await save(page);
   await page.reload();
   await expect(page.getByLabel('Tytuł', { exact: true })).toHaveValue('Dom żółtej ćmy');
+  expect(await corner.evaluate((handle) => handle.style.cssText)).toBe(marked);
 
   const visitor = await page.context().browser()!.newPage({ baseURL });
   await visitor.goto('/');
-  await expect(visitor.getByRole('link', { name: 'Dom żółtej ćmy' }).first()).toBeVisible();
+  await expect(visitor.getByRole('link', { name: 'Zobacz projekt Dom żółtej ćmy' })).toBeVisible();
   await visitor.goto('/projekty/dom-zoltej-cmy');
   await expect(visitor.getByRole('heading', { level: 1, name: 'Dom żółtej ćmy' })).toBeVisible();
   await expect(visitor.getByText('<script>alert(1)</script>')).toBeVisible();
@@ -99,6 +124,30 @@ test('nowy projekt trafia na stronę, można go schować i cofnąć zmianę', as
   await expect(page.getByRole('status')).toContainText('Strona wróciła');
   await expect.poll(async () => (await visitor.request.get('/projekty/dom-zoltej-cmy')).status()).toBe(200);
   await visitor.close();
+});
+
+test('rzut z panelu można obracać na stronie', async ({ page }) => {
+  await logIn(page);
+  await page.getByRole('link', { name: /Dom żółtej ćmy/ }).click();
+  await page.getByLabel('Dodaj rzut').setInputFiles(await drawing('rzut.png'));
+  await expect(page.getByRole('button', { name: 'Obróć rzut' })).toBeVisible();
+
+  const right = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Z prawej' }) });
+  await right.locator('summary').click();
+  await right.getByLabel('Dodaj elewację').setInputFiles(await drawing('prawa.png'));
+  await expect(right.getByRole('button', { name: 'Usuń elewację' })).toBeVisible();
+  await right.getByRole('group').getByRole('button').first().click();
+  await right.getByRole('button', { name: /^Lewy górny róg ściany z prawej/ }).press('ArrowLeft');
+  await save(page);
+
+  await page.goto('/projekty/dom-zoltej-cmy');
+  const plan = page.getByRole('img', { name: 'Rzut, Dom żółtej ćmy' });
+  await expect(plan).toHaveJSProperty('complete', true);
+  const [width, height] = await plan.evaluate((image) => [image.getAttribute('width'), image.getAttribute('height')].map(Number));
+  expect(width / height).toBeCloseTo(812 / 412, 1);
+  await page.getByRole('button', { name: 'Obróć rzut' }).click();
+  await page.getByRole('button', { name: 'Z prawej' }).click();
+  await expect(page.getByRole('button', { name: 'Z prawej' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('kolejność, przykłady i dane kontaktowe', async ({ page }) => {
