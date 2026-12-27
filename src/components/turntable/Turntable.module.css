@@ -1,0 +1,108 @@
+.stage {
+  position: relative;
+  height: min(74svh, 62vw);
+  min-height: 24rem;
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.stage[data-view='plan'] {
+  cursor: pointer;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.sheet,
+.photo,
+.outline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 1000px;
+  max-width: none;
+  height: auto;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.sheet {
+  z-index: 2;
+}
+
+.photo {
+  z-index: 4;
+}
+
+.outline {
+  border: 2px solid var(--len);
+}
+
+.stage:not([data-live]) > .sheet:first-child {
+  inset: 8% 6%;
+  visibility: visible;
+  width: 88%;
+  height: 84%;
+  object-fit: contain;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  min-height: 3rem;
+  margin-top: 1.5rem;
+  padding-inline: var(--margin);
+}
+
+.turn {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0;
+  background: var(--len);
+  color: var(--noc);
+  font-weight: 500;
+  transition: background-color 200ms;
+}
+
+.turn:hover {
+  background: var(--lampa);
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.views button {
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.views button[aria-pressed='true'] {
+  color: var(--lampa);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+@media (max-width: 45rem) {
+  .stage {
+    height: 54svh;
+  }
+}
+
+@media not all and (scripting: enabled) {
+  .controls {
+    display: none;
+  }
+}
