@@ -1,0 +1,22 @@
+import type { Viewport } from 'next';
+import { SiteShell } from '@/components/site/SiteShell';
+import { getPublicContent } from '@/lib/content/read';
+import { layoutMetadata } from '@/lib/metadata';
+import { fontClasses } from '@/app/fonts';
+import '@/app/globals.css';
+
+export const generateMetadata = () => layoutMetadata('pl');
+export const viewport: Viewport = { themeColor: '#d2d5d2' };
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const { site } = await getPublicContent();
+  return (
+    <html lang="pl" className={fontClasses}>
+      <body>
+        <SiteShell site={site} locale="pl">
+          {children}
+        </SiteShell>
+      </body>
+    </html>
+  );
+}
